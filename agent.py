@@ -22,7 +22,11 @@ def system_prompt(passages):
         text += (f"\n\nYou may search at most {tools.MAX_SEARCHES} times and open at most {tools.MAX_PAGES} pages for one question, "
                  "so choose carefully. When the research is complete, call save_report exactly once. "
                  "Every link in the report must be a URL that a search returned; leave the link empty otherwise. "
-                 "score and fit are whole numbers from 0 to 100.\n\n" + mission.REPORT_RULE)
+                 "score and fit are whole numbers from 0 to 100. The summary is at most three sentences. "
+                 f"highlights are exactly three short values, in this order: {'; '.join(mission.HIGHLIGHTS)}. "
+                 "Do the job for whatever the user names, even when it differs from their saved details. "
+                 "Only when a request is plainly a different kind of task (a poem, homework, a general chat), say in two sentences what you can do instead; then do not search and do not save a report.\n\n"
+                 + mission.REPORT_RULE)
     else:
         text += ("\n\nYou have no tools yet: you cannot search the web or save reports. Never say that you searched. "
                  "Say that you cannot search yet, then answer from the details and mark anything from memory as unverified.")

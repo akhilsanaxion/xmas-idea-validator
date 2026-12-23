@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
+SAMPLES = Path(__file__).parent / "samples"
 SMALL_WORDS = {"the", "and", "for", "are", "with", "that", "this", "you", "your", "have", "has", "can", "any", "from"}
 
 
@@ -15,6 +16,12 @@ def default_text():
     """Everything in the data folder, as one text."""
     files = sorted(DATA.glob("*.md")) + sorted(DATA.glob("*.txt"))
     return "\n\n".join(file.read_text(encoding="utf-8").strip() for file in files)
+
+
+def samples():
+    """Ready-made sample details, by name, to try the agent with."""
+    return {file.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip(): file.read_text(encoding="utf-8").strip()
+            for file in sorted(SAMPLES.glob("*.md"))}
 
 
 def words(text):

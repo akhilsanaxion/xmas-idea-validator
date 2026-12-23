@@ -8,11 +8,12 @@ import config
 
 MAX_SEARCHES = 5  # for one question: keeps answers quick and the shared key cheap
 MAX_PAGES = 2
+MAX_ITEMS = 6
 state = threading.local()  # one visitor's question never mixes with another's
 
 
 def start_question():
-    state.searches, state.pages, state.sources, state.report = MAX_SEARCHES, MAX_PAGES, [], None
+    state.searches, state.pages, state.sources, state.report, state.read = MAX_SEARCHES, MAX_PAGES, [], None, ""
 
 
 def _state():
@@ -43,8 +44,10 @@ def web_search(query):
         return "No results."
     for r in results:
         s.sources.append({"title": r.get("title", ""), "url": r.get("url", "")})
-    return "\n\n".join(f"{n}. {r.get('title', '')}\n{r.get('url', '')}\n{(r.get('content') or '')[:400]}"
-                       for n, r in enumerate(results, 1))
+    found = "\n\n".join(f"{n}. {r.get('title', '')}\n{r.get('url', '')}\n{(r.get('content') or '')[:400]}"
+                        for n, r in enumerate(results, 1))
+    s.read += found
+    return found
 
 
 def read_page(url):
@@ -61,7 +64,9 @@ def read_page(url):
     if not results:
         return "The page could not be read."
     s.sources.append({"title": url, "url": url})
-    return (results[0].get("raw_content") or "")[:3500]
+    page = (results[0].get("raw_content") or "")[:3500]
+    s.read += page
+    return page
 
 
 def _number(value):
@@ -71,18 +76,18 @@ def _number(value):
         return 0
 
 
-def save_report(title="", headline="", score=0, summary="", items=None, actions=None):
+def save_report(title="", headline="", score=0, summary="", highlights=None, items=None, actions=None):
     s = _state()
     seen = {source["url"].rstrip("/") for source in s.sources}
     clean = []
-    for item in items or []:
+    for item in (items or [])[:MAX_ITEMS]:
         if isinstance(item, dict):
             link = str(item.get("link") or "")
             clean.append({"name": str(item.get("name") or ""), "link": link, "fit": _number(item.get("fit")),
                           "facts": str(item.get("facts") or ""), "good": str(item.get("good") or ""),
-                          "watch": str(item.get("watch") or ""), "verified": link.rstrip("/") in seen})
+                          "watch": str(item.get("watch") or ""), "verified": bool(link) and (link.rstrip("/") in seen or link in s.read)})
     s.report = {"title": str(title), "headline": str(headline), "score": _number(score), "summary": str(summary),
-                "items": clean, "actions": [str(a) for a in actions or []], "sources": list(s.sources)}
+                "highlights": [str(h) for h in highlights or []][:3], "items": clean, "actions": [str(a) for a in actions or []], "sources": list(s.sources)}
     return "Report saved and shown to the user. Now tell the user the result in two or three sentences."
 
 
@@ -120,8 +125,9 @@ def tool_list():
         tool("read_page", PAGE_DESCRIPTION, {"url": text}, ["url"]),
         tool("save_report", REPORT_DESCRIPTION,
              {"title": text, "headline": text, "score": number, "summary": text,
+              "highlights": {"type": "array", "items": text, "description": "Exactly three short values, four words at most each"},
               "items": {"type": "array", "items": item}, "actions": {"type": "array", "items": text}},
-             ["title", "headline", "score", "summary", "items", "actions"]),
+             ["title", "headline", "score", "summary", "highlights", "items", "actions"]),
     ]
 
 

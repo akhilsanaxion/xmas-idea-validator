@@ -27,6 +27,8 @@ FIT_LABEL = "Similarity"
 GOOD_LABEL = "Does well"
 WATCH_LABEL = "Gap it leaves"
 ACTIONS_LABEL = "Three ways to stand out"
+HIGHLIGHTS = ["Closest rival","How crowded","Best angle"]  # three small tiles at the top of the report card
+FOLLOW_UPS = ["Go deeper on the closest rival.","What should my first version include?","Who would pay for this?"]
 
 EXAMPLES = [
     "Has anyone already built my project idea?",
