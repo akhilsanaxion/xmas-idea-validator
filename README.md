@@ -16,14 +16,16 @@ Search the files for `TODO`. There are six places, two for each part.
 
 | Part | File | What you write |
 |---|---|---|
-| 1 | `mission.py` | Your agent's name and how it speaks |
+| 1 | `mission.py` | Your name, and the agent's name, face, colour and voice |
 | 1 | `agent.py` | The call to the model |
-| 2 | `docs.py` | The score that picks passages from your documents |
+| 2 | `docs.py` | The score that picks passages from your details |
 | 2 | `agent.py` | Find the passages and report the step |
 | 3 | `tools.py` | The description of each tool |
 | 3 | `agent.py` | The agent loop |
 
-Put your own documents in the `data` folder. Remove phone numbers, addresses and anything else private first: what is in `data` is sent to the model and goes on GitHub with your code.
+The side panel shows your build progress: six parts, ticked as you write them.
+
+Put your own details in the `data` folder, or type them on the "My details" tab. Remove phone numbers, addresses and anything else private first: what is in `data` is sent to the model and goes on GitHub with your code.
 
 ## Put it online (Day 2)
 

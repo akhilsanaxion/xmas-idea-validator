@@ -1,4 +1,4 @@
-"""The agent: one model, your documents, two tools and a loop."""
+"""The agent: one model, your details, three tools and a loop."""
 from openai import OpenAI
 
 import config
@@ -6,7 +6,7 @@ import docs
 import mission
 import tools
 
-MAX_STEPS = 8
+MAX_STEPS = 9
 
 
 class NotDone(Exception):
@@ -16,12 +16,16 @@ class NotDone(Exception):
 def system_prompt(passages):
     text = f"You are {mission.NAME}. {mission.VOICE}\n\n{mission.JOB}"
     if passages:
-        text += "\n\nThe user's own documents:\n" + "\n\n".join(f"[{p['source']}] {p['text']}" for p in passages)
-        text += "\n\nIf the user's message gives its own details, work from the message instead of the documents, without asking which to use."
+        text += "\n\nThe user's own details:\n" + "\n\n".join(passages)
+        text += "\n\nIf the user's message gives its own details, work from the message instead, without asking which to use."
     if tools.tool_list():
-        text += f"\n\nYou may search at most {tools.MAX_SEARCHES} times for one question, so choose each search carefully.\n\n" + mission.NOTE_RULE
+        text += (f"\n\nYou may search at most {tools.MAX_SEARCHES} times and open at most {tools.MAX_PAGES} pages for one question, "
+                 "so choose carefully. When the research is complete, call save_report exactly once. "
+                 "Every link in the report must be a URL that a search returned; leave the link empty otherwise. "
+                 "score and fit are whole numbers from 0 to 100.\n\n" + mission.REPORT_RULE)
     else:
-        text += "\n\nYou have no tools yet: you cannot search the web or save notes. Never say that you searched. Say that you cannot search yet, then answer from the documents and mark anything from memory as unverified."
+        text += ("\n\nYou have no tools yet: you cannot search the web or save reports. Never say that you searched. "
+                 "Say that you cannot search yet, then answer from the details and mark anything from memory as unverified.")
     return text
 
 
@@ -40,12 +44,12 @@ def as_message(reply):
         for c in reply.tool_calls]}
 
 
-def run(question, history, on_step=lambda title, detail: None, client=None):
-    """Answer one question. on_step(title, detail) reports each step to the panel on screen."""
+def run(question, history, on_step=lambda title, detail: None, my_details="", client=None):
+    """Answer one question. on_step(title, detail) reports each step to the screen."""
+    tools.start_question()
     # Part 2: Find the passages for this question and report the step with on_step.
-    passages = docs.find_passages(question)
-    on_step("Read your documents", ", ".join(sorted({p["source"] for p in passages})))
-    tools.searches_left = tools.MAX_SEARCHES
+    passages = docs.find_passages(question, my_details)
+    on_step("Read your details", f"{len(passages)} passages")
     messages = [{"role": "system", "content": system_prompt(passages)}, *history, {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
         reply = ask_model(messages, tools.tool_list(), client)
@@ -58,4 +62,4 @@ def run(question, history, on_step=lambda title, detail: None, client=None):
             result = tools.run_tool(call.function.name, call.function.arguments)
             on_step("Got back", result[:300])
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
-    return "I stopped after too many steps. Try a narrower request."
+    return "I ran out of steps before finishing. Try a narrower request."
