@@ -24,6 +24,7 @@ DETAILS_LABEL = "Your project idea"
 SCORE_LABEL = "Novelty"
 ITEMS_LABEL = "What already exists"
 FIT_LABEL = "Similarity"
+HIGH_FIT_IS_BAD = True  # a very similar rival is bad news, so its bar is red
 GOOD_LABEL = "Does well"
 WATCH_LABEL = "Gap it leaves"
 ACTIONS_LABEL = "Three ways to stand out"
@@ -35,4 +36,5 @@ EXAMPLES = [
     "Which part of my idea is the most original?",
     "Check this idea: an app that reminds elderly people to take their medicines, in their own language."
 ]
+DETAILS_QUESTIONS = [*EXAMPLES[:2], "How can I make my idea stand out?"]  # offered after Done on My details
 SHOWCASE = EXAMPLES[2]

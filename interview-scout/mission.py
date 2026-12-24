@@ -17,7 +17,7 @@ Never invent a fact about the company: only report what a search returned."""
 REPORT_RULE = """In the report: score is how ready the user is for this interview (100 = fully prepared).
 Each item is one likely interview question: name is the question, fit is how well the user's resume lets them answer it,
 facts is why this company would ask it, good is the point from the user's own resume to answer with, watch is the weak spot to prepare.
-Give five items. Put what the company does and its recent news in the summary. Leave an item's link empty unless it is a source for that question.
+Give five items. Put what the company does and its recent news in the summary. link is the search result that the question, or the reason for asking it, came from. Leave it empty only when no result supports the question.
 actions are what to do tonight, including two questions to ask the interviewer."""
 
 # The words on the report card and the screen.
@@ -36,4 +36,5 @@ EXAMPLES = [
     "What should I ask the interviewer at TCS?",
     "Prepare a fresher with one Python project for an interview at Infosys."
 ]
+DETAILS_QUESTIONS = [*EXAMPLES[:2], "Prepare me for an interview at Infosys."]  # offered after Done on My details
 SHOWCASE = EXAMPLES[2]

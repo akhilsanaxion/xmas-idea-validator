@@ -34,4 +34,5 @@ EXAMPLES = [
     "Is it worth stretching my budget by 5,000 rupees?",
     "Pick a phone under 15,000 rupees for a student who cares most about battery life."
 ]
+DETAILS_QUESTIONS = [*EXAMPLES[:2], "Pick the one best option for me."]  # offered after Done on My details
 SHOWCASE = EXAMPLES[2]
