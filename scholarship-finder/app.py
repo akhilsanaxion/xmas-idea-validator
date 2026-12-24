@@ -151,7 +151,7 @@ with ask_tab:
             st.caption(f"Made on {example['made']} from the first sample, for the question \"{example['question']}\". Ask your own question to get a fresh one.")
             st.markdown(report.card_html(example), unsafe_allow_html=True)
             # A page with a message box opens at the bottom; a first-time visitor should start at the top.
-            components.html("<script>const up=()=>{const d=window.parent.document;d.querySelectorAll('[data-testid=stMain],section.main,[data-testid=stAppViewContainer]').forEach(e=>e.scrollTo(0,0))};[50,300,800,1500].forEach(t=>setTimeout(up,t))</script>", height=0)
+            components.html("<script>const up=()=>{const d=window.parent.document;d.querySelectorAll('[data-testid=stAppScrollToBottomContainer],[data-testid=stMain],section.main').forEach(e=>e.scrollTo(0,0))};[50,300,800,1500].forEach(t=>setTimeout(up,t))</script>", height=0)
     for number, turn in enumerate(state.turns):
         show_turn(number, turn, number == len(state.turns) - 1 and not question)
     if question and len(state.turns) >= MAX_QUESTIONS:
