@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 
 import requests
 
+import checks
 import config
 import mission
 
@@ -17,7 +18,9 @@ state = threading.local()  # one visitor's question never mixes with another's
 
 
 def start_question():
-    state.searches, state.pages, state.sources, state.report, state.read = MAX_SEARCHES, MAX_PAGES, [], None, ""
+    state.searches, state.pages, state.sources, state.report = MAX_SEARCHES, MAX_PAGES, [], None
+    state.found, state.opened = {}, {}  # what the searches returned, and the text of the pages that were opened
+    state.searched = state.sent_back = False
 
 
 def _state():
@@ -90,14 +93,14 @@ def web_search(query):
         return f"Search failed: {error}"
     broken = broken_links([r.get("url", "") for r in results])
     results = [r for r in results if r.get("url", "") not in broken][:MAX_RESULTS]
+    s.searched = True
     if not results:
         return "No results."
     for r in results:
         s.sources.append({"title": r.get("title", ""), "url": r.get("url", "")})
-    found = "\n\n".join(f"{n}. {r.get('title', '')}\n{r.get('url', '')}\n{(r.get('content') or '')[:400]}"
-                        for n, r in enumerate(results, 1))
-    s.read += found
-    return found
+        s.found[checks.same_page(r.get("url", ""))] = {"title": r.get("title") or "", "text": r.get("content") or ""}
+    return "\n\n".join(f"{n}. {r.get('title', '')}\n{r.get('url', '')}\n{(r.get('content') or '')[:400]}"
+                       for n, r in enumerate(results, 1))
 
 
 def read_page(url):
@@ -116,14 +119,14 @@ def read_page(url):
     if not results:
         return "The page could not be read."
     s.sources.append({"title": url, "url": url})
-    page = (results[0].get("raw_content") or "")[:3500]
-    s.read += page
-    return page
+    s.opened[checks.same_page(url)] = page = results[0].get("raw_content") or ""
+    return page[:3500]
 
 
 # What the tools tell the agent, and what the visitor sees for it under "How I got this".
 FOR_VISITOR = [("Web search is not available", "Web search is not available right now."), ("Search limit reached", "All the searches for this question are used."),
-               ("Page limit reached", "All the page visits for this question are used."), ("Report saved", "The report card is ready."),
+               ("Page limit reached", "All the page visits for this question are used."), ("Report saved", "The report card is ready."), ("Not saved: no search", "No report card: nothing was searched for this question."),
+               ("Check before saving", "The linked pages were opened, to check the names and prices before saving."),
                ("Search failed", "This search did not work."), ("Could not open", "This page could not be opened."), ("The tool ", "This step did not work.")]
 
 
@@ -151,27 +154,94 @@ def _number(value):
 
 def _tile(label, value):
     """The value alone: the model often repeats the label, as in "Best option: ..."."""
-    before, colon, after = str(value).partition(":")
+    before, colon, after = str(value).replace(" - ", ":", 1).replace(" – ", ":", 1).partition(":")
     return after.strip() if colon and after.strip() and before.strip().lower() in label.lower() else str(value)
+
+
+def _page_of(link):
+    """The title and the text of a linked page, as far as this question has seen them."""
+    s, page = _state(), checks.same_page(link)
+    found = s.found.get(page, {"title": "", "text": ""})
+    opened = s.opened.get(page, "")
+    return found["title"], opened or found["text"]
+
+
+def _open_links(items):
+    """Opens the linked pages that were not read yet, all in one go. Returns the ones that opened."""
+    s = _state()
+    links = [link for link in dict.fromkeys(str(item.get("link") or "") for item in items)
+             if checks.same_page(link) in s.found and checks.same_page(link) not in s.opened]
+    if not links:
+        return set()
+    try:
+        for page in _tavily("extract", {"urls": links}):
+            s.opened[checks.same_page(page.get("url", ""))] = page.get("raw_content") or ""
+    except Exception:
+        pass  # the check then uses what the search showed of the page
+    return {checks.same_page(link) for link in links} & set(s.opened)
+
+
+def _check_products(items):
+    """Compares each product with the page it links to. Returns what the model must correct, or an empty text."""
+    s, problems = _state(), []
+    just_opened = _open_links(items)
+    for item in items:
+        name, link = str(item.get("name") or ""), str(item.get("link") or "")
+        if not link:
+            continue
+        title, text = _page_of(link)
+        if not checks.names_product(name, f"{title} {text}"):
+            problems.append(f"- {name}: its link does not name this product. Use the right link from your searches, or leave the link empty.")
+        elif checks.missing_prices(item.get("facts"), f"{title} {text}"):
+            shown = ", ".join(f"₹{price}" for price in checks.prices(checks.around(name, text))[:6]) or "no price"
+            problems.append(f"- {name}: the price in facts is not on its linked page. Near the product the page shows: {shown}.")
+    best = items[0] if items else {}
+    if checks.same_page(best.get("link") or "") in just_opened:
+        problems.append(f"- What the page of your first item says. Correct its price and specs from this:\n{checks.around(best.get('name') or '', _page_of(best['link'])[1])}")
+    if s.sent_back or not problems:
+        return ""
+    s.sent_back = True
+    return ("Check before saving. The linked pages were opened:\n" + "\n".join(problems) +
+            "\nCorrect the report from these pages. If the first item is now over the user's budget or out of stock, choose another one. "
+            "Then call save_report again. Do not search again.")
 
 
 def save_report(title="", headline="", score=0, summary="", highlights=None, items=None, actions=None):
     s = _state()
-    seen = {source["url"].rstrip("/") for source in s.sources}
+    if not s.searched:
+        return ("Not saved: no search worked for this question, so there is nothing to report. "
+                "Search first if you have not tried. Otherwise answer in words, without a report.")
+    items = [item for item in (items or [])[:MAX_ITEMS] if isinstance(item, dict)]
+    check = getattr(mission, "CHECK_PRODUCTS", False)
+    to_correct = _check_products(items) if check else ""
+    if to_correct:
+        return to_correct
     clean = []
     # Links from a search were already opened; check the ones the model took from anywhere else.
-    links = [str(item.get("link") or "") for item in (items or [])[:MAX_ITEMS] if isinstance(item, dict)]
-    broken = broken_links([link for link in links if link.rstrip("/") not in seen])
-    for item in (items or [])[:MAX_ITEMS]:
-        if isinstance(item, dict):
-            link = str(item.get("link") or "")
-            dropped = link in broken
-            link = "" if dropped else link
-            clean.append({"name": str(item.get("name") or ""), "link": link, "fit": _number(item.get("fit")),
-                          "facts": str(item.get("facts") or ""), "good": str(item.get("good") or ""),
-                          "watch": str(item.get("watch") or ""), "link_dropped": dropped, "general": bool(link) and _is_general(item, link), "verified": bool(link) and (link.rstrip("/") in seen or link in s.read)})
-    s.report = {"title": str(title), "headline": str(headline), "score": _number(score), "summary": str(summary),
-                "highlights": [_tile(label, h) for label, h in zip(mission.HIGHLIGHTS, highlights or [])], "items": clean, "actions": [str(a) for a in actions or []], "sources": list(s.sources)}
+    links = [str(item.get("link") or "") for item in items]
+    broken = broken_links([link for link in links if checks.same_page(link) not in s.found])
+    for item in items:
+        link = str(item.get("link") or "")
+        dropped = link in broken
+        link = "" if dropped else link
+        one = {"name": str(item.get("name") or ""), "link": link, "fit": _number(item.get("fit")), "facts": str(item.get("facts") or ""),
+               "good": str(item.get("good") or ""), "watch": str(item.get("watch") or ""), "link_dropped": dropped,
+               "general": bool(link) and _is_general(item, link), "verified": bool(link) and checks.same_page(link) in s.found}
+        if check:
+            page_title, text = _page_of(link) if one["verified"] else ("", "")
+            one["wrong_page"] = one["verified"] and not checks.names_product(one["name"], f"{page_title} {text}")
+            one["verified"] = one["verified"] and not one["wrong_page"]
+            one["general"] = one["verified"] and not checks.names_product(one["name"], page_title)
+            one["price_unsure"] = not one["verified"] or not checks.prices(one["facts"]) or bool(checks.missing_prices(one["facts"], f"{page_title} {text}"))
+        clean.append(one)
+    tiles = [_tile(label, h) for label, h in zip(mission.HIGHLIGHTS, highlights or [])]
+    if check and clean and len(tiles) == 3:  # the first two tiles are the winner and its price
+        if not checks.names_product(tiles[0], clean[0]["name"]):
+            tiles[0] = clean[0]["name"]
+        if clean[0]["price_unsure"]:
+            tiles[1] += " (not confirmed)"
+    s.report = {"title": str(title), "headline": str(headline), "score": _number(score), "summary": checks.first_sentences(summary),
+                "highlights": tiles, "items": clean, "actions": [str(a) for a in actions or []], "sources": list(s.sources)}
     return "Report saved and shown to the user. Now tell the user the result in two or three sentences."
 
 

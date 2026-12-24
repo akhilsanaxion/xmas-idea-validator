@@ -57,15 +57,24 @@ CSS = f"""<style>
 </style>"""
 
 
-def proof_html(item):
-    """The line under an item that says how far to trust its link. Every item has one."""
+def proofs(item):
+    """How far to trust an item's link, as (good news?, words). Every item has at least one. Used on screen and in both downloads."""
     if not item["link"].startswith("http"):
-        return ("<span class='rc-warn'>! No working link found. Search for the official page.</span>" if item.get("link_dropped")
-                else "<span class='rc-warn'>! Link not confirmed: no source page for this one.</span>")
-    label = "<span class='rc-ok'>✓ Found by search</span>" if item["verified"] else "<span class='rc-warn'>! Link not confirmed by a search</span>"
+        found = [(False, "No working link found. Search for the official page." if item.get("link_dropped") else "Link not confirmed: no source page for this one.")]
+    elif item.get("wrong_page"):
+        found = [(False, "Link not confirmed: this page does not name this product.")]
+    else:
+        found = [(True, "Found by search") if item["verified"] else (False, "Link not confirmed by a search")]
     if item.get("general"):
-        label += "<span class='rc-warn'>! Opens a general page: look for this one there.</span>"
-    return label + f"<a href='{e(item['link'])}' target='_blank' rel='noopener'>Open the source ↗</a>"
+        found.append((False, "Opens a general page: look for this one there."))
+    if item.get("price_unsure"):
+        found.append((False, "Price not confirmed: check it before you decide."))
+    return found
+
+
+def proof_html(item):
+    label = "".join(f"<span class='rc-{'ok' if good else 'warn'}'>{'✓' if good else '!'} {e(words)}</span>" for good, words in proofs(item))
+    return label if not item["link"].startswith("http") else label + f"<a href='{e(item['link'])}' target='_blank' rel='noopener'>Open the source ↗</a>"
 
 
 def card_html(report):
@@ -91,13 +100,20 @@ def card_html(report):
     return out
 
 
-def render(report, key):
+def _tick(ticks, name, key):
+    ticks[name] = st.session_state[key]
+
+
+def render(report, key, number, ticks):
+    """number and ticks: the same report on the Ask tab and on the Reports tab shows the same ticked boxes."""
     st.markdown(card_html(report), unsafe_allow_html=True)
     if report["actions"]:
-        done = sum(bool(st.session_state.get(f"{key}-action-{n}")) for n in range(len(report["actions"])))
+        done = sum(bool(ticks.get((number, n))) for n in range(len(report["actions"])))
         st.markdown(f"<div class='rc-label'>{e(mission.ACTIONS_LABEL)} · {done} of {len(report['actions'])} done</div>", unsafe_allow_html=True)
-        for number, action in enumerate(report["actions"]):
-            st.checkbox(safe(action), key=f"{key}-action-{number}")
+        for n, action in enumerate(report["actions"]):
+            box = f"{key}-action-{n}"
+            st.session_state[box] = bool(ticks.get((number, n)))
+            st.checkbox(safe(action), key=box, on_change=_tick, args=(ticks, (number, n), box))
     if report["sources"]:
         with st.expander(f"Sources it read ({len(report['sources'])})"):
             for source in report["sources"]:
@@ -109,23 +125,27 @@ def render(report, key):
                            key=f"{key}-md", use_container_width=True)
 
 
-def to_markdown(report):
+def to_markdown(report, sources=True):
     lines = [f"# {report['title']}", "", f"**{report['headline']}**", "",
              f"{mission.SCORE_LABEL}: {report['score']} / 100", "", report["summary"], ""]
     lines += [f"- {label}: {value}" for label, value in zip(mission.HIGHLIGHTS, report.get("highlights", []))]
     lines += ["", f"## {mission.ITEMS_LABEL}", ""]
     for number, item in enumerate(report["items"], 1):
-        lines += [f"### {number}. {item['name']} ({mission.FIT_LABEL} {item['fit']}%)", item["link"], item["facts"], "",
+        lines += [f"### {number}. {item['name']} ({mission.FIT_LABEL} {item['fit']}%)", item["link"], *[f"{'OK' if good else 'CHECK'}: {words}" for good, words in proofs(item)], item["facts"], "",
                   f"- {mission.GOOD_LABEL}: {item['good']}", f"- {mission.WATCH_LABEL}: {item['watch']}", ""]
     lines += [f"## {mission.ACTIONS_LABEL}", ""] + [f"- [ ] {action}" for action in report["actions"]]
+    if sources and report["sources"]:
+        lines += ["", "## Sources it read", ""] + [f"- {source['title'] or source['url']}: {source['url']}" for source in report["sources"]]
     lines += ["", f"Made by {mission.NAME}, an AI agent built by {mission.BUILDER}. Check every fact before you rely on it."]
     return "\n".join(lines)
 
 
 def to_html(report):
     actions = "".join(f"<li>{e(a)}</li>" for a in report["actions"])
+    sources = "".join(f"<li><a href='{e(s['url'])}'>{e(s['title'] or s['url'])}</a></li>" for s in report["sources"] if s["url"].startswith("http"))
+    sources = f"<div class='rc-label'>Sources it read</div><ul>{sources}</ul>" if sources else ""
     return (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>"
             f"<title>{e(report['title'])}</title>{CSS}<style>body{{font-family:system-ui,'Segoe UI',sans-serif;background:#F5F7FB;color:#0A1F44;margin:0;line-height:1.55}}"
             f"main{{max-width:780px;margin:0 auto;padding:32px 20px 64px}}p{{margin:0}}li{{margin:6px 0}}footer{{color:#57667F;font-size:14px;margin-top:32px}}</style></head>"
-            f"<body><main>{card_html(report)}<div class='rc-label'>{e(mission.ACTIONS_LABEL)}</div><ul>{actions}</ul>"
+            f"<body><main>{card_html(report)}<div class='rc-label'>{e(mission.ACTIONS_LABEL)}</div><ul>{actions}</ul>{sources}"
             f"<footer>Made by {e(mission.NAME)} {e(mission.AVATAR)}, an AI agent built by {e(mission.BUILDER)}. Check every fact before you rely on it.</footer></main></body></html>")
