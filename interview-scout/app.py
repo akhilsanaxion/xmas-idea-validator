@@ -1,7 +1,10 @@
 """The screen. Ready-made: you do not need to change this file."""
 import html
+import importlib
 import inspect
 import json
+import linecache
+import sys
 import time
 from pathlib import Path
 
@@ -9,12 +12,26 @@ import streamlit.components.v1 as components
 
 import streamlit as st
 
-import agent
-import config
-import docs
-import mission
-import report
-import tools
+
+
+def load_newest():
+    """After a push, Streamlit Cloud can keep the old copy of a file in memory next to a new app.py. This loads the changed files again."""
+    linecache.checkcache()
+    for name in ("config", "mission", "checks", "docs", "tools", "agent", "report"):  # each one after the files it uses
+        saved = (Path(__file__).parent / f"{name}.py").stat().st_mtime
+        module = sys.modules.get(name)
+        if module and getattr(module, "loaded_from", None) != saved:
+            module = importlib.reload(module)
+        (module or importlib.import_module(name)).loaded_from = saved
+
+
+load_newest()
+import agent  # noqa: E402
+import config  # noqa: E402
+import docs  # noqa: E402
+import mission  # noqa: E402
+import report  # noqa: E402
+import tools  # noqa: E402
 
 FRESH = {mission.EXAMPLES[0], mission.EXAMPLES[2]}  # these always start a new case, whatever was asked before
 MAX_QUESTIONS = 20  # per visitor, so a public link cannot spend the whole key

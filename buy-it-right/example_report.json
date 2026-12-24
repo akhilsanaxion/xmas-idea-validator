@@ -1,59 +1,63 @@
 {
- "title": "Laptop for final-year project and programming, up to ₹55,000 (stretch ₹60,000)",
- "headline": "Acer Aspire Go 14 is the pick — fastest chip for the money with 16GB and room to upgrade",
- "score": 76,
- "summary": "At your budget the Acer Aspire Go 14 (Core Ultra 5 125H, 16GB DDR5, 512GB) is the strongest all-rounder, but its tested battery life is around 5 hours, so it misses your 6-hour target. If the 6-hour battery and daily carry matter more than raw speed, the 1.1kg Acer Swift Lite 14 OLED is worth the stretch to about ₹58,000. Prices in India moved a lot in 2026, so treat every figure as indicative and confirm today's price and exact model code on the listing.",
+ "title": "Laptop for final-year project & learning programming, up to ₹55,000 (Dec 2026)",
+ "headline": "Nothing I found is clearly inside ₹55,000 — the Acer Aspire Lite AL15-41 is the best fit only if you use your ₹60,000 stretch",
+ "score": 55,
+ "summary": "Every 16GB model I found with a current price is at or above ₹58,990, so none is comfortably inside your ₹55,000 budget — the Acer Aspire Lite AL15-41 at ₹59,990 is the closest match and needs your ₹60,000 stretch. It gives you 16GB, a 6-core Ryzen 5 5625U and 1.59 kg, but the listing I checked does not state a battery life figure, so six hours is unconfirmed. Prices change daily and other sellers list the same model far cheaper, so verify the live price and stock before paying.",
  "highlights": [
-  "Acer Aspire Go 14",
-  "About ₹52,500",
-  "Battery around 5 hours"
+  "Acer Aspire Lite AL15-41",
+  "₹59,990 seen",
+  "Over budget, battery unconfirmed"
  ],
  "items": [
   {
-   "name": "Acer Aspire Go 14 (AG14-71M)",
-   "link": "https://www.unfilteredgadgets.com/blog/best-laptop-under-60000-in-india",
-   "fit": 82,
-   "facts": "About ₹52,500 (Dec 2026 street); Core Ultra 5 125H, 16GB DDR5 (2 SODIMM slots, up to 32GB), 512GB NVMe SSD, 14-inch 1920x1200 IPS, 1.5kg, ~55Wh.",
-   "good": "The most processor for the money here — an H-series chip with dual-channel DDR5 that handles Python, many browser tabs and light photo editing, and you can add RAM later. No touchscreen, which you didn't want.",
-   "watch": "Battery is the weak point: a review of the same configuration recorded about 5 hours of screen-on time, under your 6-hour target. The screen is also average — low brightness and 45% NTSC colour, which will show in photo editing.",
+   "name": "Acer Aspire Lite AL15-41 (Ryzen 5 5625U, 16GB, 512GB SSD)",
+   "link": "https://gadgetsnow.indiatimes.com/laptops/acer-aspire-lite-15-6-inches-g568229",
+   "fit": 74,
+   "facts": "₹59,990 seen (list ₹74,999); Ryzen 5 5625U hexa-core, 16GB DDR4 (1x16, one slot), 512GB SSD, 15.6in FHD anti-glare, 1.59 kg, no touchscreen",
+   "good": "Six cores and 16GB handle Python, web dev, browser tabs with video lectures and light photo editing without strain, and 1.59 kg is real carry-every-day weight. No touchscreen, which you said you don't want, so you're not paying for it.",
+   "watch": "₹59,990 is ₹4,990 over your ₹55,000 budget and only fits your ₹60,000 stretch. The listing gives no battery life figure, so your six-hour requirement is unverified — and the 3-cell battery with a 15.6in FHD panel makes that the thing to test. Storage is listed as SATA SSD rather than faster NVMe, and other sellers show this same AL15-41 anywhere from about ₹34,000 to ₹61,590, so confirm exactly what you're buying.",
    "link_dropped": false,
-   "verified": true,
    "general": true,
+   "verified": true,
+   "wrong_page": false,
    "price_unsure": false
   },
   {
-   "name": "Acer Swift Lite 14 OLED (SFL14-54M)",
-   "link": "https://www.unfilteredgadgets.com/blog/best-laptop-under-60000-in-india",
-   "fit": 78,
-   "facts": "About ₹58,000–₹59,400 on Acer's India store and other sellers (some listings show ₹62,999); Core Ultra 5 115U, 16GB LPDDR5, 512GB SSD, 14-inch WUXGA OLED 400 nits, 1.1kg.",
-   "good": "The lightest here at 1.1kg with an OLED screen — the easiest to carry to college every day and the best display for photo editing. Only a modest stretch over your ₹55,000.",
-   "watch": "The 16GB memory is soldered LPDDR5, so it is the ceiling — no upgrade to 32GB later. The U-series chip is a step below the Go 14's H-series, and you give up the Go 14's RAM expandability for the lighter body and better screen.",
+   "name": "ASUS Vivobook Go 15 (Ryzen 5 7520U, 16GB, 512GB SSD)",
+   "link": "https://gadgetsnow.indiatimes.com/laptops/asus-asus-vivobook-go-15-laptop-amd-ryzen-5-7520u16gb512gb-ssdwindows-11",
+   "fit": 70,
+   "facts": "₹58,990 seen (list ₹67,990); Ryzen 5 7520U, 16GB, 512GB SSD, 15.6in, 1.63 kg, Windows 11",
+   "good": "The cheapest 16GB option I found, at ₹58,990 — ₹1,000 less than the Acer and inside your stretch. Newer 7520U platform with LPDDR5 memory and a light 1.63 kg body for daily college trips.",
+   "watch": "Still ₹3,990 over your ₹55,000 budget. The 7520U is quad-core with fewer threads than the 5625U, so you give up multi-core headroom for compiling and heavy browser sessions, and the memory is soldered so 16GB is your ceiling. Battery life isn't stated on the listing either.",
    "link_dropped": false,
+   "general": false,
    "verified": true,
-   "general": true,
-   "price_unsure": true
+   "wrong_page": false,
+   "price_unsure": false
   },
   {
-   "name": "Lenovo ThinkBook 16 (Ryzen 5 7535HS, 21MWA0AJIN)",
-   "link": "https://www.trendinone.com/news/best-laptops-under-60000-india-december-2026",
-   "fit": 70,
-   "facts": "About ₹46,990 (Dec 2026); Ryzen 5 7535HS, 16GB DDR5, 512GB SSD, 16-inch 1920x1200 IPS 300 nits, 1.75kg, two SSD slots, backlit keyboard, fingerprint reader, aluminium top.",
-   "good": "The best value of the three — a 45W Ryzen 5 HS, 16GB and 512GB for well under budget, plus a second SSD slot to grow storage and a 16:10 screen that's comfortable for code and lectures.",
-   "watch": "At 1.75kg it's the heaviest to carry every day, and 16 inches won't fit small college desks or bags easily. Confirm the model code on the listing, because ThinkBook 16 covers many configurations at many prices.",
+   "name": "Lenovo IdeaPad Slim 3 15ABR8 (Ryzen 5 5625U, 16GB, 512GB SSD)",
+   "link": "https://www.flipkart.com/lenovo-ideapad-slim-3-amd-ryzen-5-hexa-core-5625u-16-gb-512-gb-ssd-windows-11-home-15abr8-thin-light-laptop/p/itm9a4b6aa8446d2",
+   "fit": 58,
+   "facts": "₹69,990 on Flipkart; Ryzen 5 5625U hexa-core, 16GB DDR4 (soldered), 512GB SSD, 15.6in FHD, Windows 11",
+   "good": "Same 6-core 5625U and 16GB as the Acer, with a better keyboard and backlit option for long coding sessions, plus Lenovo's wider service network through your project year.",
+   "watch": "₹69,990 is far past both your budget and your stretch, so this only makes sense if it drops sharply. RAM is soldered, so you can never go beyond 16GB. A cheaper 82XM00UGIN variant was seen at ₹46,990 but is marked out of stock, so don't plan around that price.",
    "link_dropped": false,
+   "general": false,
    "verified": true,
-   "general": true,
+   "wrong_page": false,
    "price_unsure": false
   }
  ],
  "actions": [
-  "Confirm the exact model code on the listing (AG14-71M, SFL14-54M, 21MWA0AJIN) — the same family name covers several configurations.",
-  "Check today's price and any bank offers: Indian laptop prices rose sharply in 2026 and move often, so the figures here are indicative only.",
-  "For the Aspire Go 14 and Swift Lite 14, look for a hands-on battery test matching your use (video lectures plus browser tabs) before paying, since the Go 14 tested near 5 hours.",
-  "Confirm Windows 11 Home and Office are included and check the warranty length; a cheaper DOS/Linux variant can look deceptively low.",
-  "If you pick the Swift Lite 14, be sure you're fine with 16GB soldered RAM, since it can't be upgraded."
+  "Confirm the live price and stock on the exact listing before paying — these prices moved within days and the same model is listed from about ₹34,000 to ₹61,590 by different sellers",
+  "Check the seller is an authorised retailer with India warranty (carry-in or onsite), not an import unit",
+  "Verify the invoice configuration: Ryzen 5 5625U (not 5500U), 16GB RAM, 512GB SSD",
+  "Ask whether the RAM is soldered or has a free slot, in case you want more than 16GB later",
+  "Ask for the rated battery capacity in Wh and test real battery life on a video loop before the return window closes — your six-hour requirement is the one spec I could not confirm",
+  "Try the keyboard and check screen brightness in person if you can; you'll be typing on it for a year"
  ],
  "sources": [],
  "question": "What should I buy?",
- "made": "24 December 2026"
+ "made": "25 December 2026"
 }
