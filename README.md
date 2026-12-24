@@ -1,34 +1,13 @@
-# Project Idea Validator
+# Project XMAS: five AI agents
 
-Checks whether a project idea is new, and how to make it stand out.
+Five sample agents from the Anaxion AI two-day "build an AI agent" workshop. Each reads your details, searches the web and writes a report card.
 
-This folder is the **final** version.
+| Folder | Agent |
+|---|---|
+| `idea-validator` | Project Idea Validator: is your project idea new, and how to make it stand out |
+| `internship-hunter` | Internship Hunter: open internships that fit you |
+| `interview-scout` | Interview Scout: prepares you for one company's interview |
+| `buy-it-right` | Buy-It-Right: shortlists a phone or laptop for your needs and budget |
+| `scholarship-finder` | Scholarship Finder: scholarships and schemes you qualify for |
 
-## Run it
-
-1. Copy `.env.example` to `.env` and paste the two keys you were given.
-2. `pip install -r requirements.txt`
-3. `streamlit run app.py`
-
-## What you write
-
-Search the files for `TODO`. There are six places, two for each part.
-
-| Part | File | What you write |
-|---|---|---|
-| 1 | `mission.py` | Your name, and the agent's name, face, colour and voice |
-| 1 | `agent.py` | The call to the model |
-| 2 | `docs.py` | The score that picks passages from your details |
-| 2 | `agent.py` | Find the passages and report the step |
-| 3 | `tools.py` | The description of each tool |
-| 3 | `agent.py` | The agent loop |
-
-The side panel shows your build progress: six parts, ticked as you write them.
-
-Put your own details in the `data` folder, or type them on the "My details" tab. Remove phone numbers, addresses and anything else private first: what is in `data` is sent to the model and goes on GitHub with your code.
-
-## Put it online (Day 2)
-
-1. Push this folder to a public GitHub repository. The `.env` file stays on your laptop.
-2. On Streamlit Community Cloud, create an app from that repository with `app.py` as the main file.
-3. In the app's Secrets, add the two lines from your `.env` file, with the values in double quotes.
+To run one: `pip install -r requirements.txt`, copy `.env.example` to `.env` with your two keys, then `streamlit run idea-validator/app.py`.

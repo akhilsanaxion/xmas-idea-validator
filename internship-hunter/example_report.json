@@ -1,0 +1,68 @@
+{
+ "title": "Internships Asha can apply to this month",
+ "headline": "Five data and Python internships worth applying to now",
+ "score": 72,
+ "summary": "Your pandas, SQL and Python project work fits data-analyst internships well, and there are several open to undergraduates right now. The strongest options are on Unstop, where your sales dashboard and library app map directly to the work. Two listings didn't load, so a few details below were not shown and must be confirmed on the page before you apply.",
+ "highlights": [
+  "Best match: Alpha Data Tech",
+  "Closest deadline: JPMorgan, 30 Nov",
+  "Skill to add first: Power BI"
+ ],
+ "items": [
+  {
+   "name": "Data Scientist Internship — Alpha Data Tech (via Unstop)",
+   "link": "https://unstop.com/internships/data-scientist-internship-alpha-data-tech-1608948/amp",
+   "fit": 82,
+   "facts": "Location not shown; duration and stipend not shown; deadline 26 Dec 2025",
+   "good": "Open to undergraduates in engineering and asks for exactly what your sales dashboard shows: pandas cleaning, charts and SQL queries, with a December deadline you can still hit this month.",
+   "watch": "Statistics and model building — your projects stop at descriptive charts, so learn basic regression and evaluation.",
+   "verified": true
+  },
+  {
+   "name": "Data Science Internship — Internship Mela (remote)",
+   "link": "https://unstop.com/internships/data-science-internship-unstop-tech-fair-2025-internship-mela-1607436",
+   "fit": 78,
+   "facts": "Remote; duration and stipend not shown; deadline 23 Dec 2025",
+   "good": "A remote undergraduate data science role running through the Unstop Tech Fair, so you can work it around college and show your library app's SQLite and Python backend.",
+   "watch": "Machine learning basics — the listing sits under Data Science & ML, so a sklearn project would help.",
+   "verified": true
+  },
+  {
+   "name": "Data Science Analyst Internship Program 2026 — JPMorgan Chase",
+   "link": "https://www.99jobs.org/2025/11/jpmorgan-chase-data-science-analyst-internship-program-notification-2026-142.html",
+   "fit": 70,
+   "facts": "Location not shown; summer analyst programme; stipend not shown; deadline 30 November 2025",
+   "good": "Named as wanting Python proficiency and willingness to learn SQL — your pandas and SQL skills line up, and the brand is a strong resume step.",
+   "watch": "SQL depth beyond queries — expect joins, window functions and case-style questions; also confirm the graduation-year window (listed as Dec 2026–Aug 2027) fits you.",
+   "verified": true
+  },
+  {
+   "name": "Python Developer Intern — Koireader Technologies",
+   "link": "https://jobvaartha.com/python-developer-internship-2025",
+   "fit": 68,
+   "facts": "Remote or on-site in India; 3 months; stipend ₹10,000; deadline 30 November 2025",
+   "good": "A paid three-month Python role with 10 seats, and your library system with login and search is direct proof you can build what they need.",
+   "watch": "A web framework such as Flask or Django — your app used raw Python and SQLite, so add one framework.",
+   "verified": true
+  },
+  {
+   "name": "Data Science Internship — FlatUIUX (remote)",
+   "link": "https://unstop.com/internships/data-science-internship-flatuiux-1599625",
+   "fit": 64,
+   "facts": "Remote; duration and stipend not shown; deadline 21 Jan 2026; 1 opening",
+   "good": "A single remote opening open to undergraduates, useful as a backstop if the December deadlines slip, and your Git and GitHub habit suits a small team.",
+   "watch": "Portfolio presentation — with only one seat, tidy your dashboard into a GitHub README with screenshots before applying.",
+   "verified": true
+  }
+ ],
+ "actions": [
+  "Apply to JPMorgan Chase and Koireader this week — both close 30 November, so don't leave them to the last day.",
+  "Rewrite your resume to lead with 'Sales dashboard: two years of shop data cleaned with pandas' and 'Library system: Python + SQLite web app', since those two lines match every role above.",
+  "Push both projects to public GitHub repos with a short README and screenshots, and link them at the top of your resume.",
+  "Start a small Power BI or Flask project this month to close the tool gap the data-analyst listings ask for.",
+  "Ask your coding club network for referrals into the Unstop data roles, and re-check each listing page for location, duration and stipend, as several showed no details in search."
+ ],
+ "sources": [],
+ "question": "Find internships I can apply to this month.",
+ "made": "24 December 2026"
+}

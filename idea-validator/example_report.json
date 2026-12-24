@@ -1,0 +1,76 @@
+{
+ "title": "Crop disease app for Kerala farmers",
+ "headline": "The core idea is well covered — the Kerala/Malayalam, offline niche is where the room is.",
+ "score": 28,
+ "summary": "A photo-based crop disease app with treatment advice already exists at scale (Plantix, the government's NPSS, Agrio), and several student/startup projects already run the diagnosis fully offline on the phone. What is not covered is a Kerala-specific build: Malayalam treatment advice for the crops Kerala actually grows (banana, pepper, cardamom, rubber, coconut) working offline. That combination is your opening, and it is mostly a data problem, not an AI problem.",
+ "highlights": [
+  "Plantix is the closest rival",
+  "Crowded, especially offline demos",
+  "Kerala crops in Malayalam, offline"
+ ],
+ "items": [
+  {
+   "name": "Plantix (PEAT GmbH)",
+   "link": "https://aiforcause.org/stories/plantix-ai-crop-disease-detection",
+   "fit": 90,
+   "facts": "Berlin-based PEAT GmbH app; single-photo diagnosis of 500+ crop diseases, pests and nutrient deficiencies, guidance in 18 languages, 10M+ downloads.",
+   "good": "Huge disease library (reported 749 entries), fast, free, widely used by Indian farmers already.",
+   "watch": "Core recognition typically needs connectivity; guides note offline content is limited, and it returns nothing on crops it does not support.",
+   "verified": true
+  },
+  {
+   "name": "NPSS (National Pest Surveillance System)",
+   "link": "https://bestai.in/guides/plant-disease-identification-app",
+   "fit": 85,
+   "facts": "Indian Ministry of Agriculture app launched 15 Aug 2024; photo upload identifies pest or disease and returns official crop-protection advice; 66 crops, 432+ pests, free.",
+   "good": "Advice comes from government pest-management recommendations, not a product catalogue — trustworthy and free.",
+   "watch": "Listed languages are English, Hindi, Marathi and Punjabi; no Malayalam, and no offline mode described.",
+   "verified": true
+  },
+  {
+   "name": "Agrio",
+   "link": "https://bestai.in/guides/plant-disease-identification-app",
+   "fit": 70,
+   "facts": "Crop diagnosis app that also does satellite field monitoring and regional pest alerts; supports Hindi, Tamil and Telugu.",
+   "good": "Diagnosis plus field-level monitoring and local alerts in several Indian languages.",
+   "watch": "South Indian languages covered are Tamil and Telugu, not Malayalam; paid features are not clearly priced.",
+   "verified": true
+  },
+  {
+   "name": "FutureSeedAI",
+   "link": "https://futureseedai.com",
+   "fit": 65,
+   "facts": "Positions itself as a free offline agronomist on the farmer's phone; combines three leaf photos into one reading with no signal needed.",
+   "good": "Explicitly offline-first and multi-photo for reliability — the same weak-network bet as your idea.",
+   "watch": "Public material focuses on cassava; no Kerala crop set or Malayalam treatment guidance described.",
+   "verified": true
+  },
+  {
+   "name": "KilimoPRO on-device detection",
+   "link": "https://victorndunda.com/blog/articles/on-device-disease-detection.html",
+   "fit": 55,
+   "facts": "TensorFlow Lite model running entirely on the phone; names the disease, shows a confidence score and treatment advice with no internet.",
+   "good": "Shows the technical side is settled: on-device inference with confidence scores is standard now.",
+   "watch": "Single developer blog/product, no regional language or Kerala crop coverage.",
+   "verified": true
+  },
+  {
+   "name": "Kerala-focused student ML project (GitHub)",
+   "link": "https://flutterawesome.com/ml-powered-app-to-assist-farmers-in-crop-disease-detection-and-alerts/amp",
+   "fit": 50,
+   "facts": "PyTorch CNN image classifier in a Flutter app; detects 17 disease states across 4 plants, with the stated aim of targeting Kerala.",
+   "good": "Already aiming at Kerala, so the regional framing is not novel on its own.",
+   "watch": "Narrow crop list (cherry, pepper, potato, tomato) from lab-style datasets; no field robustness or Malayalam advice shown.",
+   "verified": true
+  }
+ ],
+ "actions": [
+  "Narrow to Kerala's real crops and diseases — banana, black pepper, cardamom, rubber, coconut, rice — instead of generic tomato/potato classes taken from PlantVillage, which the literature says do not generalise to field photos. Published Kerala pepper work (e.g. 2,786 field images collected over two seasons) shows this is doable with a small, careful collection.",
+  "Make treatment advice Malayalam-first and actionable at the shop level: name the dose, the product type available locally, and the cost, plus what to do in the next 24 hours — not a translated English paragraph. Getting this reviewed by a Krishi Bhavan officer or a local agronomist is a cheap differentiator no big app has done for Kerala.",
+  "Design the offline experience as a first-class feature, not a fallback: bundled model, bundled treatment database, cached seasonal advisories, and a queued 'send this case when signal returns' upload for expert review — since Plantix-style apps are reported to need connectivity for recognition.",
+  "Solve your photo problem in three layers: start with public datasets (PlantVillage, the 15-crop Mendeley set, the Hugging Face 5-crop/19-class LeafScanAI set), then collect field photos yourself with a clear consent-and-credit process via Krishi Bhavan, farmer producer organisations, or college agriculture departments, and finally use augmentation and multi-photo capture to make up the numbers."
+ ],
+ "sources": [],
+ "question": "Has anyone already built my project idea?",
+ "made": "24 December 2026"
+}

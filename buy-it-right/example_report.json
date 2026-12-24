@@ -1,0 +1,49 @@
+{
+ "title": "Laptop for final-year project + learning programming, up to ₹55,000",
+ "headline": "Best pick: Acer Aspire Go 14 (Core Ultra 5, 16GB) — the lightest 16GB option that clears your 6-hour bar",
+ "score": 78,
+ "summary": "The Acer Aspire Go 14 with Intel Core Ultra 5 125H, 16GB DDR5 and 512GB SSD is the best balance of your three must-haves — it's the only pick here that is both light (1.5kg) and reliably past six hours of battery. The IdeaPad Slim 3 gives you more screen for less money, and the HP 15 gives you the most raw power, but both cost you something you said matters. Prices in this segment move constantly, so check live listings before paying.",
+ "highlights": [
+  "Acer Aspire Go 14",
+  "About ₹49,990–₹54,990",
+  "Screen colour is dull"
+ ],
+ "items": [
+  {
+   "name": "Acer Aspire Go 14 (AG14-71M, Core Ultra 5 125H)",
+   "link": "https://www.stackexpertise.com/ai-tools/best-laptops-for-cs-students-under-60k-india-2026-edition",
+   "fit": 90,
+   "facts": "₹49,990–₹54,990 · Core Ultra 5 125H · 16GB DDR5 · 512GB NVMe · 14-inch 1920x1200 IPS · 1.5kg · tested ~7h 48m battery · no touchscreen",
+   "good": "Hits all three of your must-haves at once: 16GB, a tested ~7-8 hours of battery, and 1.5kg so it goes in a bag every day without complaint. The Ultra 5 125H has the headroom for a Python/Node toolchain plus a dozen browser tabs and a video lecture, and the 1200p 14-inch panel is comfortable for side-by-side code and docs.",
+   "watch": "Reviews flag a weak colour gamut (~45% NTSC), so photo editing will look less accurate than on a better panel — fine for light edits, not for anything colour-critical. Integrated graphics only, no backlit keyboard, and the 720p webcam is mediocre for online classes.",
+   "verified": true
+  },
+  {
+   "name": "Lenovo IdeaPad Slim 3 (Ryzen 5 7430U, 16GB)",
+   "link": "https://www.techverma.com/best-laptops-for-students-under-50000-2026",
+   "fit": 78,
+   "facts": "Under ₹50,000–₹55,000 · Ryzen 5 7430U · 16GB DDR4 · 512GB NVMe SSD · 15.6-inch FHD IPS · 1.62kg · up to ~9 hours claimed · some listings add MS Office 2021",
+   "good": "A 15.6-inch screen is genuinely nicer for a semester of code, terminals and lecture PDFs, and the six-core Ryzen 5 7430U with 16GB handles your workload comfortably. Lenovo's budget keyboards are usually better than Acer's for long typing sessions, and the price often leaves room for a mouse or a bag.",
+   "watch": "The listed battery figure is a manufacturer claim — hands-on reviews of this line describe battery as 'average' (around 6-7 hours real use), so you're near your floor, not comfortably above it. At 1.62kg it's carryable but noticeably heavier than the Acer, and DDR4 (not DDR5) limits future-proofing.",
+   "verified": true
+  },
+  {
+   "name": "HP 15 (Ryzen 7, 16GB)",
+   "link": "https://www.digit.in/features/laptops/best-laptops-under-rs-55000-you-can-buy-in-india-right-now.html",
+   "fit": 70,
+   "facts": "Under ₹55,000 · AMD Ryzen 7 · 16GB RAM · 512GB SSD · 15.6-inch FHD anti-glare · silver chassis, full-size ports · no touchscreen",
+   "good": "The most powerful chip of the three for the money — Ryzen 7 with 16GB means compiles, Docker and a browser full of tabs won't slow you down. It's a no-drama machine with plenty of ports and a big 15.6-inch screen, and HP service centres are everywhere in India.",
+   "watch": "This is the one you'd carry reluctantly: it's a 15.6-inch plasticky chassis that is clearly heavier than the Acer, and battery life on HP's budget 15-inch line is consistently described as average. You're trading portability and battery — two of your three stated priorities — for CPU speed you probably don't need for Python and web dev.",
+   "verified": true
+  }
+ ],
+ "actions": [
+  "Check the live price on Amazon, Flipkart and Reliance Digital — the same Aspire Go 14 config was listed between ₹49,990 and ₹54,990 across sellers, so a few minutes of comparison can save ₹3,000-5,000.",
+  "Confirm the exact model code (AG14-71M) and that it ships with 16GB, not the 8GB variant — the name is used for both.",
+  "Before paying, ask to see the display in person if you can: check the colour on a photo in the browser, since that's the weakest part of the pick.",
+  "If you can stretch to around ₹57,000-61,000, look at the Snapdragon X version of the IdeaPad Slim 3 — it claims far longer battery at a similar weight — but verify your Python/Node packages run on ARM before switching."
+ ],
+ "sources": [],
+ "question": "What should I buy?",
+ "made": "24 December 2026"
+}

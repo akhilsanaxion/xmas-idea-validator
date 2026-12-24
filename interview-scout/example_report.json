@@ -1,0 +1,68 @@
+{
+ "title": "Zoho interview prep — Asha K",
+ "headline": "Strong on Python and SQL, but Zoho's process is coding-heavy — prepare for arrays, strings and CS fundamentals, not just your projects.",
+ "score": 58,
+ "summary": "Zoho is an Indian SaaS company selling 45+ integrated business applications — CRM, Books, People, Analytics — and in 2025 it announced its own large language model, Zia, for enterprise AI; reports put it past one million paying customers and 150 million users. It hires freshers across India for software developer roles, and candidates report a process of roughly four to six rounds that is noticeably more coding-heavy than most large IT fresher processes. Expect a written test (aptitude, logic, C output), programming rounds on arrays and strings, then technical rounds covering OOP, DSA, DBMS, SQL and your projects.",
+ "highlights": [
+  "Python and SQL working",
+  "Coding-round speed unpractised",
+  "Coding-heavy SaaS hiring"
+ ],
+ "items": [
+  {
+   "name": "Walk me through your Sales dashboard project.",
+   "link": "https://kzg.iyy.mybluehost.me/what-is-zoho-45-apps-for-37-month-2025-review",
+   "fit": 85,
+   "facts": "Zoho sells Zoho Analytics and CRM, so project depth on data work matters.",
+   "good": "Two years of shop sales data cleaned in pandas, with charts built for monthly trends — say exactly what you cleaned and why the trend mattered.",
+   "watch": "Be ready to say what you'd have done differently; don't stop at describing the charts.",
+   "verified": true
+  },
+  {
+   "name": "Write code to reverse a string and find duplicates in an array.",
+   "link": "https://faceprep.in/article/zoho-interview-questions-for-zoho-interview-process-face-prep",
+   "fit": 40,
+   "facts": "Candidates report a programming round on arrays and strings, written live or on a laptop.",
+   "good": "Your Python project work proves you can build; lead with a clear loop and explain each step out loud.",
+   "watch": "Your resume shows projects, not DSA drills — practise arrays, strings, sorting and recursion tonight.",
+   "verified": true
+  },
+  {
+   "name": "Explain the schema of your library system and how you'd query it.",
+   "link": "https://www.octohires.com/blog/zoho-interview-questions",
+   "fit": 80,
+   "facts": "Technical rounds cover DBMS and SQL, and Zoho's own products are database-backed business apps.",
+   "good": "Login plus book search on Python and SQLite — talk about your tables, the login check, and one join you wrote.",
+   "watch": "Know the basics cold: primary key, foreign key, normalisation, and one SQL query written by hand.",
+   "verified": true
+  },
+  {
+   "name": "Explain object-oriented concepts and where you use them.",
+   "link": "https://www.intervue.io/interview-questions/zoho-interview-questions",
+   "fit": 55,
+   "facts": "Zoho's technical rounds cover OOP and core computer-science fundamentals.",
+   "good": "Draw on the library app — how you structured the login and search code, and what a class would improve.",
+   "watch": "Your resume doesn't mention OOP, OS or networking — revise the definitions and be honest about what you haven't used.",
+   "verified": true
+  },
+  {
+   "name": "Why Zoho, and what do you know about our products?",
+   "link": "https://www.everydev.ai/developers/zoho-corporation",
+   "fit": 60,
+   "facts": "Zoho has 45+ apps for small and mid-sized businesses, and announced its own LLM, Zia, in 2025.",
+   "good": "Tie your shop-data cleanup to Zoho Analytics or Books, and your club volunteering to working in a product-driven team.",
+   "watch": "Don't invent product facts — name only what you've read, and say you built your projects on free tools.",
+   "verified": true
+  }
+ ],
+ "actions": [
+  "Tonight: solve two array and string problems by hand and say each step aloud, the way the programming round runs.",
+  "Re-read your library system code and write down its tables and one join, in plain words.",
+  "Revise primary key, foreign key, normalisation and OOP definitions for twenty minutes — say each in one sentence.",
+  "Write down two questions to ask the interviewer: \"Which Zoho product would I work on first?\", and \"How does the team use AI tools like Zia in day-to-day work?\"",
+  "Sleep early — the written test starts with aptitude, and the coding rounds are long."
+ ],
+ "sources": [],
+ "question": "I have an interview at Zoho next week. Prepare me.",
+ "made": "24 December 2026"
+}

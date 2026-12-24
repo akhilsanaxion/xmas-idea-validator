@@ -3,6 +3,7 @@ import html
 import inspect
 import json
 import time
+from pathlib import Path
 
 import streamlit as st
 
@@ -140,6 +141,12 @@ with ask_tab:
             if column.button(example, use_container_width=True):
                 state.pending = example
                 st.rerun()
+        example_file = Path(__file__).parent / "example_report.json"
+        if example_file.exists() and tools.tool_list():
+            example = json.loads(example_file.read_text(encoding="utf-8"))
+            st.markdown(f"<div class='rc-label'>An example of what you get</div>", unsafe_allow_html=True)
+            st.caption(f"Made on {example['made']} from the first sample, for the question \"{example['question']}\". Ask your own question to get a fresh one.")
+            st.markdown(report.card_html(example), unsafe_allow_html=True)
     for number, turn in enumerate(state.turns):
         show_turn(number, turn, number == len(state.turns) - 1 and not question)
     if question and len(state.turns) >= MAX_QUESTIONS:
