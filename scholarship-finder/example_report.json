@@ -1,73 +1,90 @@
 {
- "title": "Scholarships you can apply for now — 2nd year B.Tech (CS), Kerala",
- "headline": "Two national schemes are still open till 31 December 2026; the big Kerala and NSP windows have already closed.",
- "score": 58,
- "summary": "As of 24 December 2026, the Central Sector Scheme (PM-USP) and the AICTE technical-education schemes are reported open with a 31 December 2026 last date, so acting this week is the priority. The Kerala e-Grantz window (30 November 2026) and the main NSP window (31 October 2026) have already passed, so plan those for next year's cycle. The Prathibha scholarship looks useful but is reported to open around January–February, so watch for it.",
+ "title": "Scholarships you can apply for now — 2nd year B.Tech, Kerala, income under ₹4 lakh",
+ "headline": "AICTE Saksham Scholarship (AICTE, via NSP) is your best option — it closes 31 December 2026",
+ "score": 62,
+ "summary": "Three central schemes on the National Scholarship Portal are still open to you and all close on 31 December 2026, so you have about six days. The AICTE Saksham Scholarship fits you best: it is for technical-degree students with family income under ₹8 lakh and pays ₹50,000 a year. Your college must verify your application on NSP by 15 January 2027, so apply well before the student deadline.",
  "highlights": [
-  "PM-USP Central Sector Scheme",
+  "AICTE Saksham Scholarship",
   "31 December 2026",
   "Income certificate"
  ],
  "items": [
   {
-   "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (Department of Higher Education, via NSP)",
-   "link": "https://univest.in/blogs/national-scholarship-portal-nsp",
-   "fit": 82,
-   "facts": "Amount not shown in the results I saw; student last date 31 December 2026, college verification to 15 January 2027",
-   "good": "Meant for college and university students; a listing of NSP schemes dated 16 December 2026 shows this as open, and it lists family income as the key test — your income is under 4 lakh and you are in the top slice of your class with 82% in Class 12 and 8.1 CGPA.",
-   "watch": "You must apply on scholarships.gov.in after making an OTR number, and your college has to verify the application online by 15 January 2027 — if the college is slow, the application lapses. Check the exact income ceiling and the marks rule on the official scheme page, because the search result did not state them.",
+   "name": "AICTE Saksham Scholarship (All India Council for Technical Education, via National Scholarship Portal)",
+   "link": "https://www.buddy4study.com/article/aicte-nsp-scholarships",
+   "fit": 88,
+   "facts": "₹50,000 per year; last date 31 December 2026 (fresh and renewal)",
+   "good": "You are in a technical degree (B.Tech) at an AICTE-approved college, and your family income is under ₹4 lakh, well inside the ₹8 lakh limit. It is open to students in any state, so Kerala is fine.",
+   "watch": "Saksham is meant for students with a specified disability; if that does not apply to you, apply under AICTE Pragati (girl students) or Swanath instead — check the exact category rule on the NSP listing before you fill the form. This link is a listing site, not the official portal; apply on scholarships.gov.in.",
    "link_dropped": false,
-   "verified": true
+   "general": false,
+   "verified": true,
+   "on_page": false,
+   "opened": false
   },
   {
-   "name": "AICTE Pragati / Saksham / Swanath scholarships (All India Council for Technical Education)",
-   "link": "https://aiysee.com/aicte-scholarships-2026-27",
+   "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS), Ministry of Education",
+   "link": "https://centraluniversity.in/nsp-scholarship-last-date-2026-27-csss-fresh-applications",
+   "fit": 78,
+   "facts": "₹12,000 per year for UG years 1–3; last date 31 December 2026",
+   "good": "Your 82% in Class 12 is above the 80th percentile cut-off and your family income is under ₹4 lakh, inside the ₹4.5 lakh limit. You are in the first three years of a UG degree, which is the covered period.",
+   "watch": "You can hold only one merit-based scholarship at a time, so a CSSS award would block another merit scheme. This link is a news/listing site, not the official portal — apply on scholarships.gov.in.",
+   "link_dropped": false,
+   "general": false,
+   "verified": true,
+   "on_page": true,
+   "opened": true
+  },
+  {
+   "name": "AICTE Pragati Scholarship for Girl Students (All India Council for Technical Education, via NSP)",
+   "link": "https://www.buddy4study.com/article/aicte-nsp-scholarships",
    "fit": 70,
-   "facts": "₹50,000 per year; last date reported extended to 31 December 2026; family income limit up to ₹8 lakh",
-   "good": "You are a B.Tech student in an AICTE-approved institution with family income well under the ₹8 lakh limit, so you clear the income test for all three.",
-   "watch": "Each scheme has its own extra condition that may not apply to you: Pragati is only for girl students (and up to two girls per family), Saksham needs 40% or more disability, Swanath is for orphans and children of armed forces personnel. Only one may fit you — read the rules on aicte-india.org before spending time on it.",
+   "facts": "₹50,000 per year; last date 31 December 2026",
+   "good": "Covers girl students in AICTE-approved technical degree courses with family income under ₹8 lakh — your income is well under that.",
+   "watch": "Only applies if you are a girl student; the family income certificate must be in the prescribed format. This link is a listing site, not the official portal — apply on scholarships.gov.in.",
    "link_dropped": false,
-   "verified": true
+   "general": false,
+   "verified": true,
+   "on_page": false,
+   "opened": false
   },
   {
-   "name": "KSCSTE Prathibha Scholarship Programme (Kerala State Council for Science, Technology and Environment)",
-   "link": "https://kscste.kerala.gov.in/prathibha-scholarship-for-ug-int-pg-students",
+   "name": "AICTE Swanath Scholarship (All India Council for Technical Education, via NSP)",
+   "link": "https://www.buddy4study.com/article/aicte-nsp-scholarships",
    "fit": 55,
-   "facts": "₹12,000 to ₹60,000 per annum depending on year of study, per a Kerala scholarship listing; window expected January–February",
-   "good": "Kerala-origin students with strong Class 12 marks are the target group, and your 82% plus a science-stream B.Tech is the kind of profile it rewards; the listing I saw shows no income limit for this one.",
-   "watch": "It is described as being for Undergraduate and Postgraduate degree courses in Basic/Natural Science, so a Computer Science B.Tech may or may not count — confirm the eligible-course list on kscste.kerala.gov.in. The window is only expected, not confirmed, and renewal needs 60% in the previous year.",
+   "facts": "₹50,000 per year; last date 31 December 2026",
+   "good": "Open to technical-degree students across India with family income under ₹8 lakh, which you meet.",
+   "watch": "Swanath is reserved for orphans, wards of armed-forces personnel killed in action, and COVID-affected students — you must fall in one of those groups. This link is a listing site, not the official portal.",
    "link_dropped": false,
-   "verified": true
+   "general": false,
+   "verified": true,
+   "on_page": false,
+   "opened": false
   },
   {
-   "name": "Kerala e-Grantz (Government of Kerala, Backward Classes Development Department)",
-   "link": "https://www.buddy4study.com/article/e-grantz-portal",
+   "name": "C.H. Muhammed Koya Scholarship (Kerala Directorate of Minority Welfare)",
+   "link": "https://www.mwdscholarship.kerala.gov.in/storage/guidelines/chmsY94uDfR9gd8ttfJLYuPwhv0jkI2DD09PvaUVXtV5.pdf",
    "fit": 45,
-   "facts": "Amount varies by scheme; 2026-27 last date was 30 November 2026 — that date has passed",
-   "good": "This is Kerala's main route for post-matric support for OBC, OEC, SC and ST students, and your family income under 4 lakh fits its usual means test.",
-   "watch": "The 30 November 2026 date is gone, so this is NOT open now — plan it for the 2027-28 cycle. It also depends on your community category, and your college often sets an internal deadline earlier than the portal date.",
+   "facts": "₹5,000 for graduate students; renewal last date 15 January 2027; fresh 2026-27 guidelines issued",
+   "good": "It is a Kerala scheme for students in government or government-aided colleges, and your family income is under the ₹8 lakh limit.",
+   "watch": "It is only for female students from notified minority communities, and your college must be government or government-aided — a self-financing college would not qualify. Confirm the fresh-application last date on the official Kerala minority welfare site.",
    "link_dropped": false,
-   "verified": true
-  },
-  {
-   "name": "Suvarna Jubilee Merit Scholarship (Department of Collegiate Education, Government of Kerala)",
-   "link": "https://scholarshipdates.in/scholarships-in-kerala",
-   "fit": 35,
-   "facts": "₹10,000 per year, per a Kerala scholarship listing; typical window September–November, so the 2026-27 window appears to have passed",
-   "good": "It is aimed at Kerala college students from low-income families, which matches your situation on income and course.",
-   "watch": "The listing says it requires a Below Poverty Line (BPL) family, not just income under 4 lakh — so you may not qualify unless you hold a BPL card. Treat the window and the BPL rule as unconfirmed and verify on the Department of Collegiate Education site; the link here is a listing site, not the official page.",
-   "link_dropped": false,
-   "verified": true
+   "general": false,
+   "verified": true,
+   "on_page": false,
+   "opened": false
   }
  ],
  "actions": [
-  "Get your income certificate (issued recently, in your name with your family income stated)",
-  "Make your OTR number and log in at scholarships.gov.in — do this first, it takes time",
-  "Collect Class 12 marksheet, college ID, Aadhaar, and a bank account seeded with Aadhaar for DBT",
-  "Ask your college scholarship office to confirm its internal deadline for the 31 December 2026 schemes",
-  "Photograph all documents as PDFs/JPEGs within the upload size limits"
+  "Income certificate showing annual family income under ₹4 lakh (from the village office / taluk office)",
+  "Class 12 marksheet showing 82%",
+  "Aadhaar-linked mobile number and Aadhaar card for NSP registration and OTR",
+  "Bank account in your own name with the IFSC code",
+  "College bonafide certificate and fee receipt for the current year",
+  "Disability certificate (only if applying under Saksham) or caste/EWS certificate if applicable",
+  "Register on scholarships.gov.in and submit before 31 December 2026, then ask your college to verify by 15 January 2027"
  ],
  "sources": [],
  "question": "Which scholarships can I apply for now?",
- "made": "24 December 2026"
+ "made": "25 December 2026"
 }
