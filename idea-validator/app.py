@@ -37,7 +37,6 @@ state = st.session_state
 state.setdefault("turns", [])  # each turn: question, answer, report, steps, seconds
 state.setdefault("my_details", docs.default_text())
 state.setdefault("pending", None)
-state.setdefault("celebrated", False)
 
 
 def built_parts():
@@ -96,9 +95,6 @@ with st.sidebar:
         st.markdown(f"{'✅' if done else '⬜'} {label}")
     if built == len(parts):
         st.success("This agent is complete.")
-        if not state.celebrated:
-            state.celebrated = True
-            st.balloons()
     with st.expander("How I work"):
         st.markdown(f"**Model:** {config.MODEL_NAME}")
         st.markdown(f"**Voice:** {mission.VOICE}")
