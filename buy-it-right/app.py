@@ -5,6 +5,8 @@ import json
 import time
 from pathlib import Path
 
+import streamlit.components.v1 as components
+
 import streamlit as st
 
 import agent
@@ -144,9 +146,12 @@ with ask_tab:
         example_file = Path(__file__).parent / "example_report.json"
         if example_file.exists() and tools.tool_list():
             example = json.loads(example_file.read_text(encoding="utf-8"))
+            example["items"] = example["items"][:3]
             st.markdown(f"<div class='rc-label'>An example of what you get</div>", unsafe_allow_html=True)
             st.caption(f"Made on {example['made']} from the first sample, for the question \"{example['question']}\". Ask your own question to get a fresh one.")
             st.markdown(report.card_html(example), unsafe_allow_html=True)
+            # A page with a message box opens at the bottom; a first-time visitor should start at the top.
+            components.html("<script>const up=()=>{const d=window.parent.document;d.querySelectorAll('[data-testid=stMain],section.main,[data-testid=stAppViewContainer]').forEach(e=>e.scrollTo(0,0))};[50,300,800,1500].forEach(t=>setTimeout(up,t))</script>", height=0)
     for number, turn in enumerate(state.turns):
         show_turn(number, turn, number == len(state.turns) - 1 and not question)
     if question and len(state.turns) >= MAX_QUESTIONS:
