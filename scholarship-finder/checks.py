@@ -10,6 +10,11 @@ def same_page(url):
     return re.sub(r"^https?://(www\.)?", "", address, flags=re.I).rstrip("/")
 
 
+def links_in(page):
+    """Every address written in the text of a page."""
+    return {same_page(address.rstrip(".,;:!?")) for address in re.findall(r"https?://[^\s<>()\[\]\"'|]+", str(page))}
+
+
 def first_sentences(text, most=3):
     """The model sometimes writes more sentences than it was asked for."""
     sentences = []

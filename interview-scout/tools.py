@@ -170,7 +170,7 @@ def _open_links(items):
     """Opens the linked pages that were not read yet, all in one go. Returns the ones that opened."""
     s = _state()
     links = [link for link in dict.fromkeys(str(item.get("link") or "") for item in items)
-             if checks.same_page(link) in s.found and checks.same_page(link) not in s.opened]
+             if link.startswith("http") and checks.same_page(link) not in s.opened]
     if not links:
         return set()
     try:
@@ -220,19 +220,21 @@ def save_report(title="", headline="", score=0, summary="", highlights=None, ite
     # Links from a search were already opened; check the ones the model took from anywhere else.
     links = [str(item.get("link") or "") for item in items]
     broken = broken_links([link for link in links if checks.same_page(link) not in s.found])
+    inside = {address for page in s.opened.values() for address in checks.links_in(page)} | set(s.opened)
     for item in items:
         link = str(item.get("link") or "")
         dropped = link in broken
         link = "" if dropped else link
         one = {"name": str(item.get("name") or ""), "link": link, "fit": _number(item.get("fit")), "facts": str(item.get("facts") or ""),
                "good": str(item.get("good") or ""), "watch": str(item.get("watch") or ""), "link_dropped": dropped,
-               "general": bool(link) and _is_general(item, link), "verified": bool(link) and checks.same_page(link) in s.found}
+               "general": bool(link) and _is_general(item, link), "verified": bool(link) and checks.same_page(link) in s.found, "on_page": checks.same_page(link) in inside, "opened": checks.same_page(link) in s.opened}
         if check:
-            page_title, text = _page_of(link) if one["verified"] else ("", "")
-            one["wrong_page"] = one["verified"] and not checks.names_product(one["name"], f"{page_title} {text}")
+            seen = one["verified"] or one["opened"]  # the agent knows what this page says
+            page_title, text = _page_of(link) if seen else ("", "")
+            one["wrong_page"] = seen and not checks.names_product(one["name"], f"{page_title} {text}")
             one["verified"] = one["verified"] and not one["wrong_page"]
             one["general"] = one["verified"] and not checks.names_product(one["name"], page_title)
-            one["price_unsure"] = not one["verified"] or not checks.prices(one["facts"]) or bool(checks.missing_prices(one["facts"], f"{page_title} {text}"))
+            one["price_unsure"] = not seen or one["wrong_page"] or not checks.prices(one["facts"]) or bool(checks.missing_prices(one["facts"], f"{page_title} {text}"))
         clean.append(one)
     tiles = [_tile(label, h) for label, h in zip(mission.HIGHLIGHTS, highlights or [])]
     if check and clean and len(tiles) == 3:  # the first two tiles are the winner and its price

@@ -64,7 +64,7 @@ def proofs(item):
     elif item.get("wrong_page"):
         found = [(False, "Link not confirmed: this page does not name this product.")]
     else:
-        found = [(True, "Found by search") if item["verified"] else (False, "Link not confirmed by a search")]
+        found = [(True, "Found by search") if item["verified"] else (True, "Opened by the agent") if item.get("opened") else (True, "Found on a page the agent opened") if item.get("on_page") else (False, "Link not confirmed by a search")]
     if item.get("general"):
         found.append((False, "Opens a general page: look for this one there."))
     if item.get("price_unsure"):
