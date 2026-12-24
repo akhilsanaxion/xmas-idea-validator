@@ -28,6 +28,7 @@ FIT_LABEL = "Eligibility"
 GOOD_LABEL = "Why you qualify"
 WATCH_LABEL = "Could block you"
 ACTIONS_LABEL = "Documents to get ready"
+PAGE_PER_ITEM = True  # each item should link to its own page, so a list page is pointed out
 HIGHLIGHTS = ["Best option","Closest last date","First document"]  # three small tiles at the top of the report card
 FOLLOW_UPS = ["Which documents should I get ready first?","Explain the income rule in simple words.","Find private or company scholarships too."]
 

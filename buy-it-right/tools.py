@@ -121,6 +121,27 @@ def read_page(url):
     return page
 
 
+# What the tools tell the agent, and what the visitor sees for it under "How I got this".
+FOR_VISITOR = [("Web search is not available", "Web search is not available right now."), ("Search limit reached", "All the searches for this question are used."),
+               ("Page limit reached", "All the page visits for this question are used."), ("Report saved", "The report card is ready."),
+               ("Search failed", "This search did not work."), ("Could not open", "This page could not be opened."), ("The tool ", "This step did not work.")]
+
+
+def for_visitor(text):
+    for start, shown in FOR_VISITOR:
+        if text.startswith(start):
+            return shown
+    return text.splitlines()[0][:140] if text else ""
+
+
+def _is_general(item, link):
+    """True when the link opens a home page or a list, not a page about this one item.
+    Only for projects where every item should have its own page (PAGE_PER_ITEM in mission.py)."""
+    if not getattr(mission, "PAGE_PER_ITEM", False):
+        return False
+    return item.get("exact_page") is False or len(link.split("/", 3)) < 4 or not link.split("/", 3)[3]
+
+
 def _number(value):
     try:
         return max(0, min(100, int(float(value))))
@@ -148,7 +169,7 @@ def save_report(title="", headline="", score=0, summary="", highlights=None, ite
             link = "" if dropped else link
             clean.append({"name": str(item.get("name") or ""), "link": link, "fit": _number(item.get("fit")),
                           "facts": str(item.get("facts") or ""), "good": str(item.get("good") or ""),
-                          "watch": str(item.get("watch") or ""), "link_dropped": dropped, "verified": bool(link) and (link.rstrip("/") in seen or link in s.read)})
+                          "watch": str(item.get("watch") or ""), "link_dropped": dropped, "general": bool(link) and _is_general(item, link), "verified": bool(link) and (link.rstrip("/") in seen or link in s.read)})
     s.report = {"title": str(title), "headline": str(headline), "score": _number(score), "summary": str(summary),
                 "highlights": [_tile(label, h) for label, h in zip(mission.HIGHLIGHTS, highlights or [])], "items": clean, "actions": [str(a) for a in actions or []], "sources": list(s.sources)}
     return "Report saved and shown to the user. Now tell the user the result in two or three sentences."
@@ -174,8 +195,9 @@ def tool_list():
     if not (SEARCH_DESCRIPTION and PAGE_DESCRIPTION and REPORT_DESCRIPTION):
         return []
     text, number = {"type": "string"}, {"type": "integer", "description": "0 to 100"}
-    item = {"type": "object", "required": ["name", "fit", "good", "watch"], "properties": {
+    item = {"type": "object", "required": ["name", "link", "exact_page", "fit", "good", "watch"], "properties": {
         "name": text, "link": {"type": "string", "description": "A URL that a search returned, or empty"},
+        "exact_page": {"type": "boolean", "description": "true only if the link opens a page about this one item; false for a home page, a list or search results"},
         "fit": number, "facts": {"type": "string", "description": "Key facts in one short line"},
         "good": text, "watch": text}}
 

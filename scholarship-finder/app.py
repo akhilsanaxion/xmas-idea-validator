@@ -47,6 +47,7 @@ state.setdefault("my_details", docs.default_text())
 state.setdefault("pending", None)
 state.setdefault("details_done", False)  # Done was pressed on My details: offer questions
 state.setdefault("details_from", 0)  # turns before this one were about older details
+state.setdefault("shown_from", 0)  # Back hides the turns before this one and shows the start screen
 state.setdefault("tabs_opened", 0)  # a new number opens the tabs again on the first one, Ask
 
 
@@ -68,7 +69,7 @@ def step_html(title, detail):
              "Used read_page": ("📖", "Opened a page", arguments.get("url", "")),
              "Used save_report": ("📝", "Wrote the report", arguments.get("title", "")),
              "Read your details": ("📄", "Read your details", detail),
-             "Got back": ("↩", "Got back", detail.splitlines()[0][:140] if detail else "")}
+             "Got back": ("↩", "Got back", tools.for_visitor(detail))}
     icon, label, text = names.get(title, ("•", title, detail[:140]))
     return f"<div class='step'><i>{icon}</i><div><b>{e(label)}</b><span>{e(str(text))}</span></div></div>"
 
@@ -79,6 +80,8 @@ def turn_mark(number):
 
 def show_turn(number, turn, last):
     turn_mark(number + 1)
+    if last:
+        st.button("← Back to start", key="back-top", on_click=go_back)
     st.chat_message("user").write(turn["question"])
     with st.chat_message("assistant", avatar=mission.AVATAR):
         if turn["steps"]:
@@ -88,12 +91,29 @@ def show_turn(number, turn, last):
             report.render(turn["report"], f"turn-{number}")
         if turn["answer"]:
             st.markdown(report.safe(turn["answer"]))
-        if last and turn["report"]:
-            st.caption("Ask a follow-up")
-            for column, follow_up in zip(st.columns(len(mission.FOLLOW_UPS)), mission.FOLLOW_UPS):
-                if column.button(follow_up, key=f"follow-{number}-{follow_up}", use_container_width=True):
-                    state.pending = follow_up
+        changed = turn["details"] != current_details()
+        if last and (changed or turn["report"]):
+            st.caption("Your details have changed since this answer. Ask again with the new ones" if changed else "Ask a follow-up")
+            choices = mission.DETAILS_QUESTIONS if changed else mission.FOLLOW_UPS
+            for column, choice in zip(st.columns(len(choices)), choices):
+                if column.button(choice, key=f"{'changed' if changed else 'follow'}-{number}-{choice}", use_container_width=True):
+                    state.pending = choice
                     st.rerun()
+        if last:
+            st.button("← Back to start", key="back-end", on_click=go_back)
+
+
+def current_details():
+    return state.my_details.strip() or NO_DETAILS
+
+
+def go_back():
+    """Shows the start screen again. Reports stay on the Reports tab."""
+    state.shown_from = state.details_from = len(state.turns)
+
+
+def return_to_answer():
+    state.shown_from = state.details_from = 0
 
 
 def details_changed():
@@ -181,7 +201,7 @@ page.addEventListener('click', event => {
   const start = box.scrollTop + tab.closest('[data-testid=stTabs]').getBoundingClientRect().top - bar();
   if (box.scrollTop >= start - 1) hold(() => start);
 }, true);
-</script>""".replace("TURN", str(len(state.turns) + bool(question))).replace("STAGE", "working" if question else "done" if state.details_done else "ready"), height=0)
+</script>""".replace("TURN", str(len(state.turns) + bool(question) if question or len(state.turns) > state.shown_from else 0)).replace("STAGE", "working" if question else "done" if state.details_done else "ready"), height=0)
 ask_tab, details_tab, reports_tab = st.tabs(["💬 Ask", "📄 My details", f"📊 Reports ({len(reports)})"], key=f"tabs-{state.tabs_opened}")
 
 with details_tab:
@@ -208,7 +228,10 @@ with reports_tab:
             report.render(turn["report"], f"saved-{number}")
 
 with ask_tab:
-    if not state.turns and not question:
+    at_start = len(state.turns) == state.shown_from and not question
+    if at_start:
+        if state.turns:
+            st.button("Return to my last answer →", key="return", on_click=return_to_answer)
         st.markdown(f"""<div class="how"><div><i>📄</i><b>1. Reads your details</b><span>{e(mission.DETAILS_LABEL)}. Change it on the My details tab.</span></div>
 <div><i>🔎</i><b>2. Searches the web</b><span>Up to {tools.MAX_SEARCHES} searches, and opens the pages that matter.</span></div>
 <div><i>📊</i><b>3. Writes a report card</b><span>{e(mission.SCORE_LABEL)}, {e(mission.ITEMS_LABEL.lower())}, and what to do next.</span></div></div>""", unsafe_allow_html=True)
@@ -224,7 +247,7 @@ with ask_tab:
             st.markdown(f"<div class='rc-label'>An example of what you get</div>", unsafe_allow_html=True)
             st.caption(f"Made on {example['made']} from the first sample, for the question \"{example['question']}\". Ask your own question to get a fresh one.")
             st.markdown(report.card_html(example), unsafe_allow_html=True)
-    for number, turn in enumerate(state.turns):
+    for number, turn in list(enumerate(state.turns))[state.shown_from:]:
         show_turn(number, turn, number == len(state.turns) - 1 and not question)
     if question and len(state.turns) >= MAX_QUESTIONS:
         st.info("This visit has reached its question limit. Reload the page to start again.")
@@ -241,12 +264,14 @@ with ask_tab:
 
             history = []
             for turn in state.turns[state.details_from:]:
+                if turn["details"] != current_details():
+                    continue  # about another student or another idea
                 said = turn["answer"]
                 if turn["report"]:  # so that "the top one" in a follow-up means something
                     said += "\n\n(The report card the user can see:)\n" + report.to_markdown(turn["report"])
                 history += [{"role": "user", "content": turn["question"]}, {"role": "assistant", "content": said}]
             try:
-                answer = agent.run(question, history, on_step, my_details=state.my_details.strip() or NO_DETAILS)
+                answer = agent.run(question, history, on_step, my_details=current_details())
             except agent.NotDone as not_done:
                 status.update(label="Not built yet", state="error")
                 st.info(str(not_done))
@@ -256,6 +281,6 @@ with ask_tab:
                 st.error(f"Something went wrong: {error}")
                 st.stop()
             status.update(label=f"Done in {count(len(steps), 'step')}", state="complete", expanded=False)
-        state.turns.append({"question": question, "answer": answer, "report": tools.take_report(), "steps": steps,
+        state.turns.append({"details": current_details(), "question": question, "answer": answer, "report": tools.take_report(), "steps": steps,
                             "seconds": round(time.time() - started)})
         st.rerun()

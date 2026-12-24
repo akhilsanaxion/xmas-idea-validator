@@ -57,6 +57,17 @@ CSS = f"""<style>
 </style>"""
 
 
+def proof_html(item):
+    """The line under an item that says how far to trust its link. Every item has one."""
+    if not item["link"].startswith("http"):
+        return ("<span class='rc-warn'>! No working link found. Search for the official page.</span>" if item.get("link_dropped")
+                else "<span class='rc-warn'>! Link not confirmed: no source page for this one.</span>")
+    label = "<span class='rc-ok'>✓ Found by search</span>" if item["verified"] else "<span class='rc-warn'>! Link not confirmed by a search</span>"
+    if item.get("general"):
+        label += "<span class='rc-warn'>! Opens a general page: look for this one there.</span>"
+    return label + f"<a href='{e(item['link'])}' target='_blank' rel='noopener'>Open the source ↗</a>"
+
+
 def card_html(report):
     """The report as HTML. The same markup is used on screen and in the downloaded page."""
     score, colour = report["score"], tone(report["score"])
@@ -70,19 +81,13 @@ def card_html(report):
     if report["items"]:
         out += f"<div class='rc-label'>{e(mission.ITEMS_LABEL)}</div>"
     for number, item in enumerate(report["items"], 1):
-        proof = ""
-        if item["link"].startswith("http"):
-            proof = ("<span class='rc-ok'>✓ Found by search</span>" if item["verified"]
-                     else "<span class='rc-warn'>! Link not confirmed by a search</span>")
-            proof += f"<a href='{e(item['link'])}' target='_blank' rel='noopener'>Open the source ↗</a>"
-        elif item.get("link_dropped"):
-            proof = "<span class='rc-warn'>! No working link found. Search for the official page.</span>"
+        proof = proof_html(item)
         out += (f"<div class='rc-item'><div class='rc-row'><div class='rc-rank'>{number}</div><div class='rc-name'>{e(item['name'])}</div>"
                 f"<div class='rc-fit'>{e(mission.FIT_LABEL)} {item['fit']}%<div class='rc-bar'><i style='width:{item['fit']}%;background:{fit_tone(item['fit'])}'></i></div></div></div>"
                 + (f"<div class='rc-facts'>{e(item['facts'])}</div>" if item["facts"] else "<div class='rc-facts'></div>")
                 + f"<div class='rc-two'><div class='rc-good'><b>{e(mission.GOOD_LABEL)}</b>{e(item['good'])}</div>"
                 f"<div class='rc-watch'><b>{e(mission.WATCH_LABEL)}</b>{e(item['watch'])}</div></div>"
-                + (f"<div class='rc-foot'>{proof}</div>" if proof else "") + "</div>")
+                + f"<div class='rc-foot'>{proof}</div>" + "</div>")
     return out
 
 
