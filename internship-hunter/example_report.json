@@ -1,73 +1,78 @@
 {
- "title": "Internship matches for Asha K — data analyst & Python roles",
- "headline": "Five open data and Python internships that fit your pandas and SQL work",
- "score": 74,
- "summary": "I found five internships open for applications right now that line up with your pandas dashboard and SQLite library project. Remote data analyst roles are your strongest fit, with two Bengaluru/Kochi Python options if you want to be in office. Every listing below is still accepting applications as of today, 24 December 2026.",
+ "title": "Internships you can apply to this month — Asha K",
+ "headline": "Rapido Data Analyst Intern (Bengaluru) is your best match this month",
+ "score": 72,
+ "summary": "Your pandas sales dashboard and SQLite library app line up well with data analyst internships, and several remote and Bengaluru roles are open now. Rapido's Bengaluru data analyst internship is the closest fit to your SQL and dashboard work, though it is listed as 1–2 months rather than your preferred two to six. Most listings did not show a deadline, so apply early and confirm dates with each employer.",
  "highlights": [
-  "InsiderOne AI Data Analyst Intern",
-  "NeenOpal remote analyst intern",
-  "Power BI basics"
+  "Rapido Data Analyst Intern",
+  "Not shown on most listings",
+  "Power BI"
  ],
  "items": [
   {
-   "name": "Data Analyst Intern — insiderOne AI (remote)",
-   "link": "https://placementkit.in/insiderone-ai-internship-2026",
-   "fit": 88,
-   "facts": "Remote, India; 6 months full-time; ₹45,000–₹65,000/month; deadline not shown in the search results",
-   "good": "Needs Python, SQL and pandas for dashboards and reporting — the exact stack behind your sales dashboard — and it is remote with a January start window, which matches your preferences.",
-   "watch": "Power BI, since the listing highlights BI tooling alongside Python and SQL.",
-   "link_dropped": false,
-   "verified": true
-  },
-  {
-   "name": "Data Analytics Intern — Pursuit Future Technologies via AICTE portal (remote)",
-   "link": "https://aicteinternship.com/aicte-data-analytics-internship-2027",
+   "name": "Data Analyst Intern — Rapido (Bengaluru)",
+   "link": "https://www.jobinsider.in/jobs/rapido-data-analyst-internship-bangalore-26",
    "fit": 82,
-   "facts": "100% remote, work from anywhere in India; 6 months full-time; ₹10,000/month; deadline not shown in the search results",
-   "good": "A verified employer on the government AICTE portal, fully remote, and the skills asked for are the ones you already have; it gives you a credible public-internship entry on your CV.",
-   "watch": "Excel beyond basics or a BI tool, since AICTE analytics roles usually test spreadsheet reporting first.",
+   "facts": "Bengaluru, on-site; 1–2 months; ₹25,000–₹50,000/month (estimated); deadline not shown",
+   "good": "Open to B.Tech CS students from the 2026/2027 batches and asks for SQL and Excel with dashboard building — exactly what your sales dashboard project shows.",
+   "watch": "Power BI or Tableau, since the role builds dashboards beyond pandas charts",
    "link_dropped": false,
+   "general": false,
    "verified": true
   },
   {
-   "name": "Data Analyst Intern — Mindseekers Technologies (Pan India, AICTE approved)",
-   "link": "https://www.instagram.com/popular/aicte-internship-program-for-data-science-students",
-   "fit": 80,
-   "facts": "Pan India / remote; 6 months; ₹10,000/month; apply by 17 February 2027",
-   "good": "Explicitly asks for Excel, SQL, Python and pandas/NumPy — your strongest four skills — and there are 30 openings, so the odds are better than a single-seat role.",
-   "watch": "NumPy, which is listed alongside pandas and is a short step from what you already use.",
+   "name": "Data Analyst Intern — insiderOne AI (Remote)",
+   "link": "https://placementkit.in/insiderone-ai-internship-2026",
+   "fit": 78,
+   "facts": "Remote, India; 6 months; ₹45,000–₹65,000/month; deadline not shown",
+   "good": "Fully remote, six months and open to students, matching your duration and location preference with a strong stipend.",
+   "watch": "Power BI, as the analytics stack goes beyond Python and SQL",
    "link_dropped": false,
+   "general": false,
    "verified": true
   },
   {
-   "name": "Data Analyst Intern (Batch 2027) — NeenOpal Inc. (remote)",
-   "link": "https://bebee.com/in/jobs/data-analyst-intern-batch-2027-full-time-remote-neenopal-inc--t7xk-856656270",
-   "fit": 76,
-   "facts": "Remote; duration and stipend not stated in the search results; deadline not shown",
-   "good": "A full-time remote analyst intern role aimed at 2027 graduates, which is your batch, and the focus on communicating insights suits your dashboard project story.",
-   "watch": "Business communication — this listing stresses presenting findings and recommendations to stakeholders.",
+   "name": "Data Analyst Intern — Wahy Lab Solutions (Kochi)",
+   "link": "https://www.glassdoor.sg/Job/cochin-intern-jobs-SRCH_IL.0,6_IM1082_KO7,13.htm",
+   "fit": 74,
+   "facts": "Kakkanad, Kochi (hybrid); duration not shown; stipend not disclosed; deadline not shown",
+   "good": "Local to Kochi and explicitly lists Python, SQL and dashboard development, which matches your pandas and SQLite project work.",
+   "watch": "Power BI, listed among the core skills for this role",
    "link_dropped": false,
+   "general": true,
    "verified": true
   },
   {
-   "name": "Python Developer Intern — Bengaluru listings (Hexaware and others)",
-   "link": "https://myinternships.in/python-internships-in-bangalore",
-   "fit": 70,
-   "facts": "Bengaluru; 3–6 months; ₹23,000–₹26,000/month on two listings; deadline not shown in the search results",
-   "good": "In Bengaluru, in your preferred city, and your Python plus SQLite web app is a direct showcase for the Python scripting and database work these roles ask for.",
-   "watch": "API frameworks such as Flask or FastAPI, since these roles build endpoints, not just scripts.",
+   "name": "Data Analyst Intern — Portcast (Remote)",
+   "link": "https://campustodrive.com/job/portcast-hiring-2026-data-analyst-intern-remote",
+   "fit": 66,
+   "facts": "Remote, India; duration not shown; stipend not shown; deadline not shown",
+   "good": "Remote data analyst role open to students, with Bengaluru among the listed locations if you prefer to be on-site.",
+   "watch": "Confirm eligibility — the listing mentions final-year students and graduates, so check whether third-year students are accepted",
    "link_dropped": false,
+   "general": false,
+   "verified": true
+  },
+  {
+   "name": "Data Analyst Intern — College Kaksha (Remote)",
+   "link": "https://www.shine.com/jobs/data-analyst-intern-remote-internship/college-kaksha/20171591",
+   "fit": 60,
+   "facts": "Remote; duration not shown; stipend not shown; last date 1 December 2026 — already passed",
+   "good": "A remote data analyst internship aimed at students building analytics careers, which suits your profile.",
+   "watch": "The deadline has passed, so treat this as a backup only if the employer reopens applications; add Power BI in the meantime",
+   "link_dropped": false,
+   "general": false,
    "verified": true
   }
  ],
  "actions": [
-  "This week, apply first to the insiderOne AI Data Analyst Intern role — it is the closest match to your pandas and SQL skills; the page would not load for me, so keep an eye on the listing's deadline when you open it.",
-  "Spend one evening building a one-page Power BI or Excel dashboard from your existing sales data so you can show a BI tool alongside pandas.",
-  "Update your GitHub READMEs for the sales dashboard and library system with a short results summary, then link them at the top of your resume.",
-  "Register on the AICTE National Internship Portal and apply to the Pursuit Future Technologies and Mindseekers postings, which are remote and ask for exactly your Python, SQL and pandas skills.",
-  "Add a small Flask or FastAPI endpoint to your library system before applying for the Bengaluru Python developer internships."
+  "Apply to the Rapido Data Analyst Intern role in Bengaluru this week and tailor your resume around the sales dashboard project",
+  "Apply to insiderOne AI's remote Data Analyst Intern role, which matches your six-month and remote preferences",
+  "Send your resume to Wahy Lab Solutions in Kakkanad, Kochi, and ask about the internship duration and stipend",
+  "Spend a few evenings on a short Power BI or Tableau course and add one dashboard to your GitHub",
+  "Check the Portcast listing for whether third-year students are eligible before applying"
  ],
  "sources": [],
  "question": "Find internships I can apply to this month.",
- "made": "24 December 2026"
+ "made": "25 December 2026"
 }

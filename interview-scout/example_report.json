@@ -1,74 +1,79 @@
 {
- "title": "Zoho — Software Developer (Fresher) Interview Prep",
- "headline": "Zoho hires for code-from-scratch and SQL depth — your two projects are the interview, but prepare for C-style programming rounds you haven't practised.",
- "score": 58,
- "summary": "Zoho is a Chennai-headquartered SaaS company with 60+ integrated business apps (Zoho CRM, Mail, Books, Desk, Creator) sold as Zoho One, and it has crossed a million customers. Recent news: at ZohoDay 2026 it previewed AppOS, a shared platform layer under its whole suite, alongside AI agents and low-code; it is also expanding its Kumbakonam campus toward 2,000 seats. Note that reported fresher drives for the 2026 batch had a last date of 19 January 2026, which has passed — confirm your own round details with whoever scheduled your interview.",
+ "title": "Zoho interview prep — Asha K",
+ "headline": "Zoho wants fundamentals plus data sense — your sales dashboard is the bridge",
+ "score": 62,
+ "summary": "Zoho is a Chennai-headquartered, privately held software company with 55-plus connected business apps (CRM, Books, Desk, Workplace) sold as one stack. Its recent news is AI-heavy: on 28 October 2026 it relaunched Zoho Analytics as an agentic platform, with Ask Zia as a super agent over six sub-agents including a SQL Agent, a Data Preparation Agent and a Python DSML Coding Agent. Zoho's fresher loop is documented as an aptitude/C written test, two programming rounds, a technical round on core programming and DBMS/SQL, then HR.",
  "highlights": [
-  "Real SQL and pandas work",
-  "No C or DSA practice",
-  "Integrated multi-app SaaS platform"
+  "Two real projects, both data",
+  "No internship, thin DSA",
+  "Agentic analytics, SQL and Python"
  ],
  "items": [
   {
-   "name": "Write a program from scratch, on the spot, and explain it",
-   "link": "https://faceprep.in/article/zoho-interview-questions-for-zoho-interview-process-face-prep",
-   "fit": 45,
-   "facts": "Zoho's reported rounds are basic and advanced programming where you write running code on a laptop or shared screen, then explain your own code.",
-   "good": "Your library system was written from an empty file — you can walk through login, session handling and book search end to end.",
-   "watch": "You have only used Python. Several reported rounds use C-style loops, recursion, pointers and linked lists. Practise 5–6 small problems tonight without an IDE.",
+   "name": "Walk me through cleaning two years of shop sales data — what was messy and how did you fix it?",
+   "link": "https://www.zoho.com/blog/analytics/new-zoho-analytics-agentic-analytics.html",
+   "fit": 88,
+   "facts": "Zoho's new Analytics ships a Data Preparation Agent that fixes inconsistent formats and joins data from different apps — the exact work you did by hand.",
+   "good": "Your sales dashboard: two years of shop sales cleaned with pandas, then charts for monthly trends. Name the specific problems you found (duplicates, date formats, missing rows) and the pandas steps you used.",
+   "watch": "You may only remember the charts. Prepare one concrete before/after number — rows in, rows out, or a trend the cleaned data revealed.",
    "link_dropped": false,
+   "general": false,
    "verified": true
   },
   {
-   "name": "Explain your SQL: schema, joins and how you would speed up a query",
-   "link": "https://www.forrester.com/blogs/zohoday-2026-one-stack-more-stakes",
-   "fit": 78,
-   "facts": "Round 4 covers DBMS and your project's database, and every Zoho product sits on a shared data layer — AppOS is explicitly a shared data foundation.",
-   "good": "The library system has a real SQLite schema. Be ready to sketch the tables and write a join to list books currently on loan by member.",
-   "watch": "Know what an index does and when it won't be used. You have no query-tuning story yet, so rehearse one index example.",
+   "name": "Write a SQL query: monthly sales totals per shop, highest first. Then explain how you would speed it up.",
+   "link": "https://fireblazeaischool.in/blogs/cracking-the-code-a-deep-dive-into-zohos-data-analytics-and-ai-interview-secrets",
+   "fit": 80,
+   "facts": "Zoho's technical round is documented as core programming plus DBMS/SQL, and the new Analytics SQL Agent writes, explains and optimises queries.",
+   "good": "Your SQLite library system and the SQL behind your sales dashboard — you have written real joins and GROUP BY queries, not just textbook ones.",
+   "watch": "Indexes, GROUP BY vs WHERE, and reading a query plan. Practise saying out loud why an index helps, in one sentence.",
    "link_dropped": false,
+   "general": false,
    "verified": true
   },
   {
-   "name": "Walk me through how you cleaned and analysed a messy dataset",
-   "link": "https://www.zoho.com/aboutus.html",
-   "fit": 82,
-   "facts": "Zoho sells CRM and Books — its customers' core problem is messy business data — and ZohoDay 2026 pushed AI and analytics deeper into the suite.",
-   "good": "Your sales dashboard cleaned two years of shop sales data in pandas and charted monthly trends. Say exactly which rows you dropped and why.",
-   "watch": "Be able to name the specific cleanup decisions: duplicates, missing months, date parsing, outliers. 'I used pandas' is not an answer.",
-   "link_dropped": false,
-   "verified": true
-  },
-  {
-   "name": "Why Zoho, and why a product company over services?",
-   "link": "https://www.moneycontrol.com/news/business/startup/zoho-to-expand-office-in-rural-tamil-nadu-town-plans-new-campus-with-capacity-for-2-000-employees-13788240.html",
-   "fit": 60,
-   "facts": "Zoho builds 60+ of its own products and staffs them from rural Tamil Nadu offices; it says it will grow its Kumbakonam campus to about 2,000 seats.",
-   "good": "Link your dashboard and library app to Zoho's own framing: many apps that must share data and stay simple for small businesses.",
-   "watch": "You have no internship, so don't let this become 'I'm just applying everywhere'. Have one specific Zoho product you have opened and can name a small flaw in.",
-   "link_dropped": false,
-   "verified": true
-  },
-  {
-   "name": "HR round: background, relocation and a smaller intake",
-   "link": "https://www.weekday.works/post/zoho-off-campus-drive-2026",
+   "name": "Zoho's Analytics now uses AI agents for SQL and Python. Where would you not trust an agent's output?",
+   "link": "https://www.zoho.com/blog/analytics/new-zoho-analytics-agentic-analytics.html",
    "fit": 55,
-   "facts": "Reported 2026 coverage says Zoho skipped salary hikes, has not grown headcount for about 18 months, and expects a smaller fresher intake.",
-   "good": "You are a final-year B.Tech student with a coding-club volunteer role — a concrete story about helping others debug.",
-   "watch": "Be clear and unhesitating about relocating to a Tamil Nadu office such as Chennai or Kumbakonam. Vague location answers cost offers here.",
+   "facts": "Ask Zia became a super agent with six sub-agents (analysis, visualization, data preparation, formula, DSML coding, SQL) sharing a semantic layer and ontology.",
+   "good": "Your dashboard work gives you a real answer: an agent can write a query, but someone has to check the metric definition and the cleaned data underneath it.",
+   "watch": "Don't bluff about LLMs. Keep it to what you know: wrong joins, wrong metric definitions, and garbage-in from uncleaned data.",
    "link_dropped": false,
+   "general": false,
+   "verified": true
+  },
+  {
+   "name": "Tell me about the library system — how did you handle login and keep the data safe?",
+   "link": "https://www.octohires.com/blog/zoho-interview-questions",
+   "fit": 70,
+   "facts": "Zoho interviews blend coding with DBMS, OS and networking basics, and its own products (Mail, CRM) lean hard on security and encryption.",
+   "good": "A working Python + SQLite web app with a login and book search — you can describe the schema, the login flow and how you stored credentials.",
+   "watch": "If you stored passwords in plain text, say so and say what you would change (hashing with salt). Honesty plus a fix beats a vague claim.",
+   "link_dropped": false,
+   "general": false,
+   "verified": true
+  },
+  {
+   "name": "You have no internship. Why should we hire you, and what have you built outside coursework?",
+   "link": "https://www.fundocareer.com/blog/interview-guides/zoho-interview-questions-2026",
+   "fit": 60,
+   "facts": "Zoho filters resumes for core skills and keeps them project-oriented; its Schools of Learning pathway shows the company hires on demonstrated ability, not pedigree.",
+   "good": "Two finished projects plus your coding club volunteering — you can show shipped work and say what you learned from each.",
+   "watch": "Don't apologise for the missing internship. Answer with what you built and what you would build next, in under 30 seconds.",
+   "link_dropped": false,
+   "general": false,
    "verified": true
   }
  ],
  "actions": [
-  "Tonight: write 5 small Python programs by hand — reverse a string, count characters, recursion on a list, nested loops for a pattern, and a linked-list style traversal — and say each one out loud as you go.",
-  "Redraw your library system's SQLite schema from memory and write three queries, including one join and one GROUP BY.",
-  "Re-read your dashboard code and list the exact cleaning steps you took, with numbers if you can.",
-  "Prepare to answer 'Are you willing to relocate to Chennai or Kumbakonam?' in one steady sentence.",
-  "Ask the interviewer: what does the first six months look like for a fresher on this team — which product would I be working on?",
-  "Ask the interviewer: Zoho has been building AI and low-code deeply into its suite; is there room for a fresher to contribute to that work, or does everyone start in product development? Confirm the round structure for your own interview with the recruiter, since publicly reported 2026 drive dates have already closed."
+  "Re-run your sales dashboard cleaning script tonight and write down three specific data problems you fixed, with numbers.",
+  "Write and time five SQL queries by hand: GROUP BY with a join, a subquery, a window function, a duplicate-finder, and one you then explain an index for.",
+  "Rehearse a 60-second walkthrough of the library system: schema, login flow, and one thing you would change about password storage.",
+  "Read the Zoho Analytics agentic launch blog once so you can name one agent and one thing you would double-check in its output.",
+  "Ask the interviewer: \"Zoho's new Analytics leans on AI agents for SQL and data prep — for a fresher on the team, is the first year more about writing queries by hand or reviewing what the agents produce?\"",
+  "Ask the interviewer: \"Zoho builds 55-plus apps on one shared platform — would I work inside one product team, or across several as a shared data resource?\""
  ],
  "sources": [],
  "question": "I have an interview at Zoho next week. Prepare me.",
- "made": "24 December 2026"
+ "made": "25 December 2026"
 }
