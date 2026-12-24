@@ -16,6 +16,8 @@ Never invent a scholarship, an amount or a date: only report what a search retur
 REPORT_RULE = """In the report: score is the user's overall chance of getting at least one of these (100 = very likely).
 Each item is one scholarship: name is the scholarship and who offers it, fit is how well the user meets its rules,
 facts is the amount and the last date (write "last date not shown" if it was not), good is why the user qualifies, watch is the rule or document that could block them.
+link is the official page of the body that offers it whenever a search returned one. If you only have a news or listing site, search once for the official page;
+if there is still none, use the listing and say in watch that it is not the official site.
 Give three to five items, best first. actions are the documents to get ready, in order."""
 
 # The words on the report card and the screen.
@@ -34,4 +36,5 @@ EXAMPLES = [
     "Which documents should I get ready first?",
     "Find one scholarship for a first-year engineering student in Kerala."
 ]
+DETAILS_QUESTIONS = [*EXAMPLES[:2], "Find the one scholarship that fits me best."]  # offered after Done on My details
 SHOWCASE = EXAMPLES[2]

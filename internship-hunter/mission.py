@@ -34,4 +34,5 @@ EXAMPLES = [
     "Which skill should I learn first to get more matches?",
     "Find one internship for a second-year student who knows Python and SQL and wants remote work."
 ]
+DETAILS_QUESTIONS = [*EXAMPLES[:2], "Find the one internship that fits me best."]  # offered after Done on My details
 SHOWCASE = EXAMPLES[2]

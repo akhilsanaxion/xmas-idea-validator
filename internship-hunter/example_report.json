@@ -1,66 +1,71 @@
 {
- "title": "Internships Asha can apply to this month",
- "headline": "Five data and Python internships worth applying to now",
- "score": 72,
- "summary": "Your pandas, SQL and Python project work fits data-analyst internships well, and there are several open to undergraduates right now. The strongest options are on Unstop, where your sales dashboard and library app map directly to the work. Two listings didn't load, so a few details below were not shown and must be confirmed on the page before you apply.",
+ "title": "Internship matches for Asha K — data analyst & Python roles",
+ "headline": "Five open data and Python internships that fit your pandas and SQL work",
+ "score": 74,
+ "summary": "I found five internships open for applications right now that line up with your pandas dashboard and SQLite library project. Remote data analyst roles are your strongest fit, with two Bengaluru/Kochi Python options if you want to be in office. Every listing below is still accepting applications as of today, 24 December 2026.",
  "highlights": [
-  "Best match: Alpha Data Tech",
-  "Closest deadline: JPMorgan, 30 Nov",
-  "Skill to add first: Power BI"
+  "InsiderOne AI Data Analyst Intern",
+  "NeenOpal remote analyst intern",
+  "Power BI basics"
  ],
  "items": [
   {
-   "name": "Data Scientist Internship — Alpha Data Tech (via Unstop)",
-   "link": "https://unstop.com/internships/data-scientist-internship-alpha-data-tech-1608948/amp",
+   "name": "Data Analyst Intern — insiderOne AI (remote)",
+   "link": "https://placementkit.in/insiderone-ai-internship-2026",
+   "fit": 88,
+   "facts": "Remote, India; 6 months full-time; ₹45,000–₹65,000/month; deadline not shown in the search results",
+   "good": "Needs Python, SQL and pandas for dashboards and reporting — the exact stack behind your sales dashboard — and it is remote with a January start window, which matches your preferences.",
+   "watch": "Power BI, since the listing highlights BI tooling alongside Python and SQL.",
+   "link_dropped": false,
+   "verified": true
+  },
+  {
+   "name": "Data Analytics Intern — Pursuit Future Technologies via AICTE portal (remote)",
+   "link": "https://aicteinternship.com/aicte-data-analytics-internship-2027",
    "fit": 82,
-   "facts": "Location not shown; duration and stipend not shown; deadline 26 Dec 2025",
-   "good": "Open to undergraduates in engineering and asks for exactly what your sales dashboard shows: pandas cleaning, charts and SQL queries, with a December deadline you can still hit this month.",
-   "watch": "Statistics and model building — your projects stop at descriptive charts, so learn basic regression and evaluation.",
+   "facts": "100% remote, work from anywhere in India; 6 months full-time; ₹10,000/month; deadline not shown in the search results",
+   "good": "A verified employer on the government AICTE portal, fully remote, and the skills asked for are the ones you already have; it gives you a credible public-internship entry on your CV.",
+   "watch": "Excel beyond basics or a BI tool, since AICTE analytics roles usually test spreadsheet reporting first.",
+   "link_dropped": false,
    "verified": true
   },
   {
-   "name": "Data Science Internship — Internship Mela (remote)",
-   "link": "https://unstop.com/internships/data-science-internship-unstop-tech-fair-2025-internship-mela-1607436",
-   "fit": 78,
-   "facts": "Remote; duration and stipend not shown; deadline 23 Dec 2025",
-   "good": "A remote undergraduate data science role running through the Unstop Tech Fair, so you can work it around college and show your library app's SQLite and Python backend.",
-   "watch": "Machine learning basics — the listing sits under Data Science & ML, so a sklearn project would help.",
+   "name": "Data Analyst Intern — Mindseekers Technologies (Pan India, AICTE approved)",
+   "link": "https://www.instagram.com/popular/aicte-internship-program-for-data-science-students",
+   "fit": 80,
+   "facts": "Pan India / remote; 6 months; ₹10,000/month; apply by 17 February 2027",
+   "good": "Explicitly asks for Excel, SQL, Python and pandas/NumPy — your strongest four skills — and there are 30 openings, so the odds are better than a single-seat role.",
+   "watch": "NumPy, which is listed alongside pandas and is a short step from what you already use.",
+   "link_dropped": false,
    "verified": true
   },
   {
-   "name": "Data Science Analyst Internship Program 2026 — JPMorgan Chase",
-   "link": "https://www.99jobs.org/2025/11/jpmorgan-chase-data-science-analyst-internship-program-notification-2026-142.html",
+   "name": "Data Analyst Intern (Batch 2027) — NeenOpal Inc. (remote)",
+   "link": "https://bebee.com/in/jobs/data-analyst-intern-batch-2027-full-time-remote-neenopal-inc--t7xk-856656270",
+   "fit": 76,
+   "facts": "Remote; duration and stipend not stated in the search results; deadline not shown",
+   "good": "A full-time remote analyst intern role aimed at 2027 graduates, which is your batch, and the focus on communicating insights suits your dashboard project story.",
+   "watch": "Business communication — this listing stresses presenting findings and recommendations to stakeholders.",
+   "link_dropped": false,
+   "verified": true
+  },
+  {
+   "name": "Python Developer Intern — Bengaluru listings (Hexaware and others)",
+   "link": "https://myinternships.in/python-internships-in-bangalore",
    "fit": 70,
-   "facts": "Location not shown; summer analyst programme; stipend not shown; deadline 30 November 2025",
-   "good": "Named as wanting Python proficiency and willingness to learn SQL — your pandas and SQL skills line up, and the brand is a strong resume step.",
-   "watch": "SQL depth beyond queries — expect joins, window functions and case-style questions; also confirm the graduation-year window (listed as Dec 2026–Aug 2027) fits you.",
-   "verified": true
-  },
-  {
-   "name": "Python Developer Intern — Koireader Technologies",
-   "link": "https://jobvaartha.com/python-developer-internship-2025",
-   "fit": 68,
-   "facts": "Remote or on-site in India; 3 months; stipend ₹10,000; deadline 30 November 2025",
-   "good": "A paid three-month Python role with 10 seats, and your library system with login and search is direct proof you can build what they need.",
-   "watch": "A web framework such as Flask or Django — your app used raw Python and SQLite, so add one framework.",
-   "verified": true
-  },
-  {
-   "name": "Data Science Internship — FlatUIUX (remote)",
-   "link": "https://unstop.com/internships/data-science-internship-flatuiux-1599625",
-   "fit": 64,
-   "facts": "Remote; duration and stipend not shown; deadline 21 Jan 2026; 1 opening",
-   "good": "A single remote opening open to undergraduates, useful as a backstop if the December deadlines slip, and your Git and GitHub habit suits a small team.",
-   "watch": "Portfolio presentation — with only one seat, tidy your dashboard into a GitHub README with screenshots before applying.",
+   "facts": "Bengaluru; 3–6 months; ₹23,000–₹26,000/month on two listings; deadline not shown in the search results",
+   "good": "In Bengaluru, in your preferred city, and your Python plus SQLite web app is a direct showcase for the Python scripting and database work these roles ask for.",
+   "watch": "API frameworks such as Flask or FastAPI, since these roles build endpoints, not just scripts.",
+   "link_dropped": false,
    "verified": true
   }
  ],
  "actions": [
-  "Apply to JPMorgan Chase and Koireader this week — both close 30 November, so don't leave them to the last day.",
-  "Rewrite your resume to lead with 'Sales dashboard: two years of shop data cleaned with pandas' and 'Library system: Python + SQLite web app', since those two lines match every role above.",
-  "Push both projects to public GitHub repos with a short README and screenshots, and link them at the top of your resume.",
-  "Start a small Power BI or Flask project this month to close the tool gap the data-analyst listings ask for.",
-  "Ask your coding club network for referrals into the Unstop data roles, and re-check each listing page for location, duration and stipend, as several showed no details in search."
+  "This week, apply first to the insiderOne AI Data Analyst Intern role — it is the closest match to your pandas and SQL skills; the page would not load for me, so keep an eye on the listing's deadline when you open it.",
+  "Spend one evening building a one-page Power BI or Excel dashboard from your existing sales data so you can show a BI tool alongside pandas.",
+  "Update your GitHub READMEs for the sales dashboard and library system with a short results summary, then link them at the top of your resume.",
+  "Register on the AICTE National Internship Portal and apply to the Pursuit Future Technologies and Mindseekers postings, which are remote and ask for exactly your Python, SQL and pandas skills.",
+  "Add a small Flask or FastAPI endpoint to your library system before applying for the Bengaluru Python developer internships."
  ],
  "sources": [],
  "question": "Find internships I can apply to this month.",

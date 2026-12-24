@@ -36,4 +36,5 @@ EXAMPLES = [
     "What should I ask the interviewer at TCS?",
     "Prepare a fresher with one Python project for an interview at Infosys."
 ]
+DETAILS_QUESTIONS = [*EXAMPLES[:2], "Prepare me for an interview at Infosys."]  # offered after Done on My details
 SHOWCASE = EXAMPLES[2]

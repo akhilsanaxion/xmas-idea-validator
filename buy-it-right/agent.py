@@ -1,4 +1,6 @@
 """The agent: one model, your details, three tools and a loop."""
+from datetime import date
+
 from openai import OpenAI
 
 import config
@@ -15,6 +17,8 @@ class NotDone(Exception):
 
 def system_prompt(passages):
     text = f"You are {mission.NAME}. {mission.VOICE}\n\n{mission.JOB}"
+    text += (f"\n\nToday is {date.today():%d %B %Y}. Use the current year when you search for anything that changes with time. "
+             "A last date before today has passed: say so, and never call it open, closest or urgent.")
     if passages:
         text += "\n\nThe user's own details:\n" + "\n\n".join(passages)
         text += "\n\nIf the user's message gives its own details, work from the message instead, without asking which to use."
@@ -23,9 +27,9 @@ def system_prompt(passages):
                  "so choose carefully. When the research is complete, call save_report exactly once. "
                  "Every link in the report must be a URL that a search returned; leave the link empty otherwise. "
                  "score and fit are whole numbers from 0 to 100. The summary is at most three sentences. "
-                 f"highlights are exactly three short values, in this order: {'; '.join(mission.HIGHLIGHTS)}. "
+                 f"highlights are exactly three short values, in this order: {'; '.join(mission.HIGHLIGHTS)}. Give only the value, without its label. "
                  "Do the job for whatever the user names, even when it differs from their saved details. "
-                 "Only when a request is plainly a different kind of task (a poem, homework, a general chat), say in two sentences what you can do instead; then do not search and do not save a report.\n\n"
+                 "Only when a request is plainly a different kind of task (a poem, homework, a general chat), do not do it: say in two sentences what you can do instead, and do not search or save a report.\n\n"
                  + mission.REPORT_RULE)
     else:
         text += ("\n\nYou have no tools yet: you cannot search the web or save reports. Never say that you searched. "

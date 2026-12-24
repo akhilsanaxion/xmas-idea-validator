@@ -17,7 +17,12 @@ import report
 import tools
 
 MAX_QUESTIONS = 20  # per visitor, so a public link cannot spend the whole key
+NO_DETAILS = "The user has not written any details. If the question needs them, ask the user to fill in the My details tab."
 e = html.escape
+
+
+def count(number, word):
+    return f"{number} {word}{'' if number == 1 else 's'}"
 
 st.set_page_config(page_title=mission.NAME, page_icon=mission.AVATAR, layout="wide")
 st.markdown(report.CSS, unsafe_allow_html=True)
@@ -30,13 +35,19 @@ st.markdown(f"""<style>
 .hero .tg {{color:#57667F;font-size:15px}}
 .hero .by {{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:{mission.ACCENT};border:1px solid {mission.ACCENT};border-radius:999px;padding:2px 10px}}
 .block-container {{padding-top:3.6rem;max-width:1080px}}
-.stButton button {{border-radius:12px;font-weight:600}}
+[data-testid="stElementContainer"]:has(> iframe[height="0"]) {{position:absolute}}
+.stButton button {{border-radius:12px;font-weight:600;height:100%}}
+.stButton button * {{white-space:normal !important;overflow:visible !important}}
+[data-testid="stTabs"] [role="tablist"] {{position:sticky;top:60px;z-index:100;background:#F5F7FB;padding:6px 0 0;box-shadow:0 1px 0 #DAE1EC}}
 </style>""", unsafe_allow_html=True)
 
 state = st.session_state
 state.setdefault("turns", [])  # each turn: question, answer, report, steps, seconds
 state.setdefault("my_details", docs.default_text())
 state.setdefault("pending", None)
+state.setdefault("details_done", False)  # Done was pressed on My details: offer questions
+state.setdefault("details_from", 0)  # turns before this one were about older details
+state.setdefault("tabs_opened", 0)  # a new number opens the tabs again on the first one, Ask
 
 
 def built_parts():
@@ -62,11 +73,16 @@ def step_html(title, detail):
     return f"<div class='step'><i>{icon}</i><div><b>{e(label)}</b><span>{e(str(text))}</span></div></div>"
 
 
+def turn_mark(number):
+    st.markdown(f"<div data-turn='{number}'></div>", unsafe_allow_html=True)
+
+
 def show_turn(number, turn, last):
+    turn_mark(number + 1)
     st.chat_message("user").write(turn["question"])
     with st.chat_message("assistant", avatar=mission.AVATAR):
         if turn["steps"]:
-            with st.expander(f"How I got this: {len(turn['steps'])} steps in {turn['seconds']} seconds"):
+            with st.expander(f"How I got this: {count(len(turn['steps']), 'step')} in {count(turn['seconds'], 'second')}"):
                 st.markdown("".join(step_html(*step) for step in turn["steps"]), unsafe_allow_html=True)
         if turn["report"]:
             report.render(turn["report"], f"turn-{number}")
@@ -80,8 +96,24 @@ def show_turn(number, turn, last):
                     st.rerun()
 
 
+def details_changed():
+    state.details_done = False
+
+
 def load_sample():
     state.my_details = docs.samples()[state.sample_choice]
+    details_changed()
+
+
+def finish_details():
+    state.details_done = True
+
+
+def ask_with_new_details(new_question):
+    """Asks from My details: a fresh start with the new details, shown on the Ask tab."""
+    state.pending, state.details_done = new_question, False
+    state.details_from = len(state.turns)
+    state.tabs_opened += 1
 
 
 parts = built_parts()
@@ -101,7 +133,7 @@ with st.sidebar:
         for tool in tools.tool_list():
             st.markdown(f"**Tool `{tool['function']['name']}`:** {tool['function']['description']}")
         st.caption(f"Up to {tools.MAX_SEARCHES} searches and {tools.MAX_PAGES} pages for one question.")
-    st.caption(f"{len(state.turns)} questions answered · {len(reports)} reports saved in this visit")
+    st.caption(f"{count(len(state.turns), 'question')} answered · {count(len(reports), 'report')} saved in this visit")
 
 st.markdown(f"""<div class="hero"><div class="av">{e(mission.AVATAR)}</div><div>
 <div class="nm">{e(mission.NAME)}</div><div class="tg">{e(mission.TITLE)} · {e(mission.TAGLINE)}</div>
@@ -111,7 +143,46 @@ if not config.MODEL_KEY:
 
 typed = st.chat_input(mission.EXAMPLES[0])
 question, state.pending = typed or state.pending, None
-ask_tab, details_tab, reports_tab = st.tabs(["💬 Ask", "📄 My details", f"📊 Reports ({len(reports)})"])
+
+# Streamlit drags a page with a message box to its end. This helper stops that: a first visit starts at the top,
+# a question and its answer start at the question, and a tab opened from far down the page shows its start.
+components.html("""<script>
+const page = window.parent.document, shared = window.parent, turn = TURN;
+const real = Object.getOwnPropertyDescriptor(shared.Element.prototype, 'scrollTop');
+const bar = () => { const top = page.querySelector('[data-testid=stHeader]'); return top ? top.offsetHeight : 60; };
+function main() {
+  const box = page.querySelector('.stMain');
+  if (box && box.agentOwner !== window) {
+    box.agentOwner = window;
+    Object.defineProperty(box, 'scrollTop', {get() { return real.get.call(this); }, set() {}, configurable: true});
+    box.scrollTo = box.scroll = () => {};
+  }
+  return box;
+}
+function hold(where) {
+  clearInterval(shared.agentHold);
+  const until = Date.now() + 4000;
+  shared.agentHold = setInterval(() => {
+    const box = main(), top = box && where(box);
+    if (typeof top === 'number') real.set.call(box, Math.max(0, top));
+    if (Date.now() > until) clearInterval(shared.agentHold);
+  }, 60);
+}
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(kind => page.addEventListener(kind, () => clearInterval(shared.agentHold), true));
+hold(box => {
+  if ('STAGE' === 'done') return box.scrollHeight;  // show the questions under the Done button
+  if (!turn) return 0;
+  const mark = page.querySelector(`[data-turn="${turn}"]`);
+  return mark && mark.getClientRects().length ? box.scrollTop + mark.getBoundingClientRect().top - bar() - 60 : null;
+});
+page.addEventListener('click', event => {
+  const tab = event.target.closest && event.target.closest('[role=tab]'), box = main();
+  if (!tab || !box) return;
+  const start = box.scrollTop + tab.closest('[data-testid=stTabs]').getBoundingClientRect().top - bar();
+  if (box.scrollTop >= start - 1) hold(() => start);
+}, true);
+</script>""".replace("TURN", str(len(state.turns) + bool(question))).replace("STAGE", "working" if question else "done" if state.details_done else "ready"), height=0)
+ask_tab, details_tab, reports_tab = st.tabs(["💬 Ask", "📄 My details", f"📊 Reports ({len(reports)})"], key=f"tabs-{state.tabs_opened}")
 
 with details_tab:
     st.markdown(f"#### {mission.DETAILS_LABEL}")
@@ -120,7 +191,14 @@ with details_tab:
         pick, load = st.columns([3, 1], vertical_alignment="bottom")
         pick.selectbox("Start from a sample", list(docs.samples()), key="sample_choice")
         load.button("Use this sample", on_click=load_sample, use_container_width=True)
-    st.text_area("My details", key="my_details", height=320, label_visibility="collapsed")
+    st.text_area("My details", key="my_details", height=240, label_visibility="collapsed", on_change=details_changed)
+    st.button("Done", key="details-done", type="primary", on_click=finish_details)
+    if state.details_done and not state.my_details.strip():
+        st.warning("Type your details first, or start from a sample.")
+    elif state.details_done:
+        st.markdown("#### Your details are ready. What do you want to know?")
+        for column, choice in zip(st.columns(len(mission.DETAILS_QUESTIONS)), mission.DETAILS_QUESTIONS):
+            column.button(choice, key=f"details-{choice}", on_click=ask_with_new_details, args=(choice,), use_container_width=True)
 
 with reports_tab:
     if not reports:
@@ -146,13 +224,12 @@ with ask_tab:
             st.markdown(f"<div class='rc-label'>An example of what you get</div>", unsafe_allow_html=True)
             st.caption(f"Made on {example['made']} from the first sample, for the question \"{example['question']}\". Ask your own question to get a fresh one.")
             st.markdown(report.card_html(example), unsafe_allow_html=True)
-            # A page with a message box opens at the bottom; a first-time visitor should start at the top.
-            components.html("<script>const up=()=>{const d=window.parent.document;d.querySelectorAll('[data-testid=stAppScrollToBottomContainer],[data-testid=stMain],section.main').forEach(e=>e.scrollTo(0,0))};[50,300,800,1500].forEach(t=>setTimeout(up,t))</script>", height=0)
     for number, turn in enumerate(state.turns):
         show_turn(number, turn, number == len(state.turns) - 1 and not question)
     if question and len(state.turns) >= MAX_QUESTIONS:
         st.info("This visit has reached its question limit. Reload the page to start again.")
     elif question:
+        turn_mark(len(state.turns) + 1)
         st.chat_message("user").write(question)
         steps, started = [], time.time()
         with st.chat_message("assistant", avatar=mission.AVATAR):
@@ -163,11 +240,13 @@ with ask_tab:
                 status.markdown(step_html(title, detail), unsafe_allow_html=True)
 
             history = []
-            for turn in state.turns:
-                said = turn["answer"] or (turn["report"] or {}).get("headline", "")
+            for turn in state.turns[state.details_from:]:
+                said = turn["answer"]
+                if turn["report"]:  # so that "the top one" in a follow-up means something
+                    said += "\n\n(The report card the user can see:)\n" + report.to_markdown(turn["report"])
                 history += [{"role": "user", "content": turn["question"]}, {"role": "assistant", "content": said}]
             try:
-                answer = agent.run(question, history, on_step, my_details=state.my_details)
+                answer = agent.run(question, history, on_step, my_details=state.my_details.strip() or NO_DETAILS)
             except agent.NotDone as not_done:
                 status.update(label="Not built yet", state="error")
                 st.info(str(not_done))
@@ -176,7 +255,7 @@ with ask_tab:
                 status.update(label="Something went wrong", state="error")
                 st.error(f"Something went wrong: {error}")
                 st.stop()
-            status.update(label=f"Done in {len(steps)} steps", state="complete", expanded=False)
+            status.update(label=f"Done in {count(len(steps), 'step')}", state="complete", expanded=False)
         state.turns.append({"question": question, "answer": answer, "report": tools.take_report(), "steps": steps,
                             "seconds": round(time.time() - started)})
         st.rerun()

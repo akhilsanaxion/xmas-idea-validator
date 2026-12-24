@@ -16,6 +16,11 @@ def tone(value):
     return "#0E7A4E" if value >= 70 else "#B45309" if value >= 40 else "#B91C1C"
 
 
+def fit_tone(value):
+    """The colour of an item's bar. For some projects a high number is bad news, such as similarity to a rival."""
+    return tone(100 - value if getattr(mission, "HIGH_FIT_IS_BAD", False) else value)
+
+
 CSS = f"""<style>
 .rc{{background:#fff;border:1px solid #DAE1EC;border-radius:18px;padding:22px;margin:4px 0 12px}}
 .rc-top{{display:flex;gap:22px;align-items:center}}
@@ -24,7 +29,7 @@ CSS = f"""<style>
 .rc-ring b{{font-size:28px;font-weight:800}} .rc-ring span{{display:block;font-size:11px;color:#57667F;font-weight:700}}
 .rc-score{{flex:none;width:118px;text-align:center}} .rc-score p{{margin:8px 0 0;font-size:12px;font-weight:700;color:#57667F;line-height:1.3}}
 .rc-ring{{margin:0 auto}}
-.rc-title{{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 4px}} .rc-head{{font-weight:700;margin:0 0 6px}}
+.rc .rc-title{{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 4px}} .rc-head{{font-weight:700;margin:0 0 6px}}
 .rc-sum{{color:#3B4A63;margin:0;font-size:15px}}
 .rc-tiles{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}}
 .rc-tile{{background:#F5F7FB;border-radius:12px;padding:10px 14px}}
@@ -70,8 +75,10 @@ def card_html(report):
             proof = ("<span class='rc-ok'>✓ Found by search</span>" if item["verified"]
                      else "<span class='rc-warn'>! Link not confirmed by a search</span>")
             proof += f"<a href='{e(item['link'])}' target='_blank' rel='noopener'>Open the source ↗</a>"
+        elif item.get("link_dropped"):
+            proof = "<span class='rc-warn'>! No working link found. Search for the official page.</span>"
         out += (f"<div class='rc-item'><div class='rc-row'><div class='rc-rank'>{number}</div><div class='rc-name'>{e(item['name'])}</div>"
-                f"<div class='rc-fit'>{e(mission.FIT_LABEL)} {item['fit']}%<div class='rc-bar'><i style='width:{item['fit']}%;background:{tone(item['fit'])}'></i></div></div></div>"
+                f"<div class='rc-fit'>{e(mission.FIT_LABEL)} {item['fit']}%<div class='rc-bar'><i style='width:{item['fit']}%;background:{fit_tone(item['fit'])}'></i></div></div></div>"
                 + (f"<div class='rc-facts'>{e(item['facts'])}</div>" if item["facts"] else "<div class='rc-facts'></div>")
                 + f"<div class='rc-two'><div class='rc-good'><b>{e(mission.GOOD_LABEL)}</b>{e(item['good'])}</div>"
                 f"<div class='rc-watch'><b>{e(mission.WATCH_LABEL)}</b>{e(item['watch'])}</div></div>"
