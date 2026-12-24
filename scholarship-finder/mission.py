@@ -22,6 +22,7 @@ Give three to five items, best first. actions are the documents to get ready, in
 
 # The words on the report card and the screen.
 DETAILS_LABEL = "Your course, marks and family details"
+WORKING_ON = "Working from"  # shown above the question box
 SCORE_LABEL = "Your chances"
 ITEMS_LABEL = "Scholarships found"
 FIT_LABEL = "Eligibility"

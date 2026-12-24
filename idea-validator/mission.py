@@ -21,6 +21,8 @@ actions are three concrete ways the user could make the idea stand out."""
 
 # The words on the report card and the screen.
 DETAILS_LABEL = "Your project idea"
+NEW_LABEL = "Start a new idea"  # the button that clears the chat and the details
+WORKING_ON = "Idea being checked"  # shown above the question box
 SCORE_LABEL = "Novelty"
 ITEMS_LABEL = "What already exists"
 FIT_LABEL = "Similarity"

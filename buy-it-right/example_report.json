@@ -17,7 +17,9 @@
    "good": "The most processor for the money here — an H-series chip with dual-channel DDR5 that handles Python, many browser tabs and light photo editing, and you can add RAM later. No touchscreen, which you didn't want.",
    "watch": "Battery is the weak point: a review of the same configuration recorded about 5 hours of screen-on time, under your 6-hour target. The screen is also average — low brightness and 45% NTSC colour, which will show in photo editing.",
    "link_dropped": false,
-   "verified": true
+   "verified": true,
+   "general": true,
+   "price_unsure": false
   },
   {
    "name": "Acer Swift Lite 14 OLED (SFL14-54M)",
@@ -27,7 +29,9 @@
    "good": "The lightest here at 1.1kg with an OLED screen — the easiest to carry to college every day and the best display for photo editing. Only a modest stretch over your ₹55,000.",
    "watch": "The 16GB memory is soldered LPDDR5, so it is the ceiling — no upgrade to 32GB later. The U-series chip is a step below the Go 14's H-series, and you give up the Go 14's RAM expandability for the lighter body and better screen.",
    "link_dropped": false,
-   "verified": true
+   "verified": true,
+   "general": true,
+   "price_unsure": true
   },
   {
    "name": "Lenovo ThinkBook 16 (Ryzen 5 7535HS, 21MWA0AJIN)",
@@ -37,7 +41,9 @@
    "good": "The best value of the three — a 45W Ryzen 5 HS, 16GB and 512GB for well under budget, plus a second SSD slot to grow storage and a 16:10 screen that's comfortable for code and lectures.",
    "watch": "At 1.75kg it's the heaviest to carry every day, and 16 inches won't fit small college desks or bags easily. Confirm the model code on the listing, because ThinkBook 16 covers many configurations at many prices.",
    "link_dropped": false,
-   "verified": true
+   "verified": true,
+   "general": true,
+   "price_unsure": false
   }
  ],
  "actions": [

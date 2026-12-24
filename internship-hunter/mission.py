@@ -22,6 +22,7 @@ Give three to five items, best match first. actions are the next steps to apply 
 
 # The words on the report card and the screen.
 DETAILS_LABEL = "Your resume and what you are looking for"
+WORKING_ON = "Working from"  # shown above the question box
 SCORE_LABEL = "Profile strength"
 ITEMS_LABEL = "Internships found"
 FIT_LABEL = "Match"

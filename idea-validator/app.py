@@ -16,6 +16,7 @@ import mission
 import report
 import tools
 
+FRESH = {mission.EXAMPLES[0], mission.EXAMPLES[2]}  # these always start a new case, whatever was asked before
 MAX_QUESTIONS = 20  # per visitor, so a public link cannot spend the whole key
 NO_DETAILS = "The user has not written any details. If the question needs them, ask the user to fill in the My details tab."
 e = html.escape
@@ -34,6 +35,7 @@ st.markdown(f"""<style>
 .hero .nm {{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em}}
 .hero .tg {{color:#57667F;font-size:15px}}
 .hero .by {{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:{mission.ACCENT};border:1px solid {mission.ACCENT};border-radius:999px;padding:2px 10px}}
+.about {{color:#57667F;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .block-container {{padding-top:3.6rem;max-width:1080px}}
 [data-testid="stElementContainer"]:has(> iframe[height="0"]) {{position:absolute}}
 .stButton button {{border-radius:12px;font-weight:600;height:100%}}
@@ -48,6 +50,9 @@ state.setdefault("pending", None)
 state.setdefault("details_done", False)  # Done was pressed on My details: offer questions
 state.setdefault("details_from", 0)  # turns before this one were about older details
 state.setdefault("shown_from", 0)  # Back hides the turns before this one and shows the start screen
+state.setdefault("case", "")  # an idea or a product that was typed in a message: it replaces the saved one until a new start
+state.setdefault("came_from", (0, 0, ""))  # what Return brings back
+state.setdefault("ticks", {})  # ticked boxes, by report and action
 state.setdefault("tabs_opened", 0)  # a new number opens the tabs again on the first one, Ask
 
 
@@ -81,14 +86,14 @@ def turn_mark(number):
 def show_turn(number, turn, last):
     turn_mark(number + 1)
     if last:
-        st.button("← Back to start", key="back-top", on_click=go_back)
+        back_and_new("top")
     st.chat_message("user").write(turn["question"])
     with st.chat_message("assistant", avatar=mission.AVATAR):
         if turn["steps"]:
             with st.expander(f"How I got this: {count(len(turn['steps']), 'step')} in {count(turn['seconds'], 'second')}"):
                 st.markdown("".join(step_html(*step) for step in turn["steps"]), unsafe_allow_html=True)
         if turn["report"]:
-            report.render(turn["report"], f"turn-{number}")
+            report.render(turn["report"], f"turn-{number}", number, state.ticks)
         if turn["answer"]:
             st.markdown(report.safe(turn["answer"]))
         changed = turn["details"] != current_details()
@@ -100,7 +105,20 @@ def show_turn(number, turn, last):
                     state.pending = choice
                     st.rerun()
         if last:
-            st.button("← Back to start", key="back-end", on_click=go_back)
+            back_and_new("end")
+
+
+def back_and_new(where):
+    back, new, _ = st.columns([1, 1, 1.2])
+    back.button("← Back to start", key=f"back-{where}", on_click=go_back, use_container_width=True)
+    if hasattr(mission, "NEW_LABEL"):
+        new.button(f"＋ {mission.NEW_LABEL}", key=f"new-{where}", on_click=start_new, use_container_width=True)
+
+
+def last_words(turn):
+    """The names on the last report card and the start of the answer, so that a follow-up about them is recognised."""
+    names = ", ".join(item["name"] for item in turn["report"]["items"]) if turn["report"] else ""
+    return f"{names}. {turn['answer']}"
 
 
 def current_details():
@@ -109,15 +127,25 @@ def current_details():
 
 def go_back():
     """Shows the start screen again. Reports stay on the Reports tab."""
+    if state.shown_from < len(state.turns):
+        state.came_from = (state.shown_from, state.details_from, state.case)
     state.shown_from = state.details_from = len(state.turns)
+    state.case = ""
+
+
+def start_new():
+    """A clean chat and empty details, so two cases never mix."""
+    go_back()
+    state.my_details = ""
+    details_changed()
 
 
 def return_to_answer():
-    state.shown_from = state.details_from = 0
+    state.shown_from, state.details_from, state.case = state.came_from
 
 
 def details_changed():
-    state.details_done = False
+    state.details_done, state.case = False, ""
 
 
 def load_sample():
@@ -131,7 +159,7 @@ def finish_details():
 
 def ask_with_new_details(new_question):
     """Asks from My details: a fresh start with the new details, shown on the Ask tab."""
-    state.pending, state.details_done = new_question, False
+    state.pending, state.details_done, state.case = new_question, False, ""
     state.details_from = len(state.turns)
     state.tabs_opened += 1
 
@@ -161,8 +189,24 @@ st.markdown(f"""<div class="hero"><div class="av">{e(mission.AVATAR)}</div><div>
 if not config.MODEL_KEY:
     st.warning("MODEL_KEY is missing. On your laptop: copy .env.example to .env and paste the keys. Online: add the two keys under Manage app, Settings, Secrets.")
 
-typed = st.chat_input(mission.EXAMPLES[0])
+working_from = next((line.strip("# ") for line in state.my_details.splitlines() if line.strip("# ")), "")
+OWN_CASE = hasattr(mission, "NEW_LABEL")  # an idea or a product can come in a message; a resume stays the same whatever is asked
+
+
+def show_working_on():
+    now = state.case or working_from
+    text = e(now) if now else "nothing yet. Write it in your message or on the My details tab."
+    about.markdown(f"<div class='about' title='{e(now)}'><b>{e(mission.WORKING_ON)}:</b> {text}</div>", unsafe_allow_html=True)
+
+
+with getattr(st, "bottom", None) or st._bottom:
+    about = st.empty()
+    typed = st.chat_input(mission.EXAMPLES[0])
 question, state.pending = typed or state.pending, None
+if question in FRESH:
+    state.details_from = len(state.turns)
+    state.case = question if OWN_CASE and question == mission.EXAMPLES[2] else ""
+show_working_on()
 
 # Streamlit drags a page with a message box to its end. This helper stops that: a first visit starts at the top,
 # a question and its answer start at the question, and a tab opened from far down the page shows its start.
@@ -189,6 +233,7 @@ function hold(where) {
   }, 60);
 }
 ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(kind => page.addEventListener(kind, () => clearInterval(shared.agentHold), true));
+shared.onbeforeunload = REPORTS ? event => { event.preventDefault(); return ''; } : null;  // a refresh clears the reports: ask first
 hold(box => {
   if ('STAGE' === 'done') return box.scrollHeight;  // show the questions under the Done button
   if (!turn) return 0;
@@ -201,7 +246,7 @@ page.addEventListener('click', event => {
   const start = box.scrollTop + tab.closest('[data-testid=stTabs]').getBoundingClientRect().top - bar();
   if (box.scrollTop >= start - 1) hold(() => start);
 }, true);
-</script>""".replace("TURN", str(len(state.turns) + bool(question) if question or len(state.turns) > state.shown_from else 0)).replace("STAGE", "working" if question else "done" if state.details_done else "ready"), height=0)
+</script>""".replace("TURN", str(len(state.turns) + bool(question) if question or len(state.turns) > state.shown_from else 0)).replace("STAGE", "working" if question else "done" if state.details_done else "ready").replace("REPORTS", str(len(reports))), height=0)
 ask_tab, details_tab, reports_tab = st.tabs(["💬 Ask", "📄 My details", f"📊 Reports ({len(reports)})"], key=f"tabs-{state.tabs_opened}")
 
 with details_tab:
@@ -223,9 +268,11 @@ with details_tab:
 with reports_tab:
     if not reports:
         st.info("Reports the agent saves will be kept here for this visit.")
+    else:
+        st.caption("Reports stay in this visit only. Download the ones you want to keep: refreshing or closing the page clears them.")
     for number, turn in reports:
         with st.expander(f"{turn['report']['title']} · {mission.SCORE_LABEL} {turn['report']['score']}", expanded=len(reports) == 1):
-            report.render(turn["report"], f"saved-{number}")
+            report.render(turn["report"], f"saved-{number}", number, state.ticks)
 
 with ask_tab:
     at_start = len(state.turns) == state.shown_from and not question
@@ -263,15 +310,24 @@ with ask_tab:
                 status.markdown(step_html(title, detail), unsafe_allow_html=True)
 
             history = []
-            for turn in state.turns[state.details_from:]:
+            earlier = [turn for turn in state.turns[state.details_from:] if turn["details"] == current_details()]
+            asked = [turn["question"] for turn in earlier[-3:]] or ([f"(saved by the user) {working_from}"] if OWN_CASE and working_from else [])
+            if typed and question not in FRESH and asked and agent.is_new_case(question, asked, last_words(earlier[-1]) if earlier else ""):
+                state.details_from = len(state.turns)
+                if OWN_CASE:
+                    state.case = question
+            elif typed and OWN_CASE and not working_from and not state.case and question not in FRESH:
+                state.case = question  # nothing is saved, so the first message is the idea
+            show_working_on()
+            for turn in state.turns[state.details_from:][-3:]:
                 if turn["details"] != current_details():
                     continue  # about another student or another idea
                 said = turn["answer"]
                 if turn["report"]:  # so that "the top one" in a follow-up means something
-                    said += "\n\n(The report card the user can see:)\n" + report.to_markdown(turn["report"])
+                    said += "\n\n(The report card the user can see:)\n" + report.to_markdown(turn["report"], sources=False)
                 history += [{"role": "user", "content": turn["question"]}, {"role": "assistant", "content": said}]
             try:
-                answer = agent.run(question, history, on_step, my_details=current_details())
+                answer = agent.run(question, history, on_step, my_details=state.case or current_details())
             except agent.NotDone as not_done:
                 status.update(label="Not built yet", state="error")
                 st.info(str(not_done))

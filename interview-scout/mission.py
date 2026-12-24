@@ -22,6 +22,7 @@ actions are what to do tonight, including two questions to ask the interviewer."
 
 # The words on the report card and the screen.
 DETAILS_LABEL = "Your resume"
+WORKING_ON = "Working from"  # shown above the question box
 SCORE_LABEL = "Readiness"
 ITEMS_LABEL = "Questions to expect"
 FIT_LABEL = "Your answer strength"
